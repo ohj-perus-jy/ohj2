@@ -31,6 +31,12 @@ ohjeet opintojakson Ohjelmointi 2 (TIEP111) -tenttiin](tenttiohjeet.md#ohj2-tent
 tenttiin ilmoittautumista. Jos yliopiston ohjeiden ja opintojakson tarkentavien
 ohjeiden välillä on ristiriita, opintojakson ohjeet pätevät.
 
+## Mitä tentissä pitää osata
+
+Tenttialueena toimii tämä kurssikirja sekä harjoitustehtävien perustehtävät. Tentissä saatetaan vaatia myös kohtuullisessa määrin vaatia myös Java-dokumentaatiosivujen lukemista ja siellä olevan tiedon hyödyntämistä. 
+
+Vanhoja tenttejä voi katsella täältä: <https://users.jyu.fi/~anlakane/ohjelmointi2/tentit/>.
+
 ## Ongelmat tentin aikana
 
 Jos tentin aikana ilmenee ongelmia, käytä jotakin seuraavista
