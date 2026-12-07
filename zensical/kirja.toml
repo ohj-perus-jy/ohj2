@@ -13,8 +13,10 @@ rikkinaiset_kuvat = ["osa4/images/adventure.png"]
 
 [puhe]
 sivut = [
-    "osa1/02-muuttujat-ja-tietotyypit.md",
+    "osa1/*",
     "osa2/*",
+    "osa3/*",
+    "osa4/*",
     "osa5/*",
 ]
 repo = "https://github.com/ohj-perus-jy/ohj2-puhe.git"
