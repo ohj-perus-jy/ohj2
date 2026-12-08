@@ -299,12 +299,14 @@ toistaa, tehdään yllä olevasta koodista uusi metodi, `haeTehtavat(VBox vbox)`
 samaan listaan:
 
 ```java,ignore
+// HIGHLIGHT_GREEN_BEGIN
 private List<Tehtava> haeTehtavat(VBox sailio) {
     return sailio.getChildren().stream()
             .map(n -> (CheckBox) n)
             .map(cb -> new Tehtava(cb.getText(), cb.isSelected()))
             .toList();
 }
+// HIGHLIGHT_GREEN_END
 
 private void lisaaTehtava() {
     //...metodin alku piilotettu
@@ -340,7 +342,9 @@ private void lisaaTehtava() {
     tehtavat.addAll(haeTehtavat(tehdyt));
     // HIGHLIGHT_GREEN_END
     ObjectMapper mapper = new ObjectMapper();
+    // HIGHLIGHT_YELLOW_BEGIN
     mapper.writeValue(Path.of("tehtavat.json"), tehtavat);
+    // HIGHLIGHT_YELLOW_END
 }
 ```
 
