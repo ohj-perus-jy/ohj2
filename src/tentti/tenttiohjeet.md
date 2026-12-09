@@ -57,6 +57,9 @@ Tämä sivu sisältää [Jyväskylän yliopiston ohjeet verkkotenttien suorittam
   avaamaan tehtävienhallintaa.
 - Valvojalla on oikeus pyytää opiskelijaa todistamaan henkilöllisyytensä tentin
   aikana.
+- Kesken tentin Zoom-puhelusta saa poistua vain valvojan luvalla. Kun olet
+  päättänyt tentin ja henkilöllisyytesi on tarkistettu, saat poistua Zoomista
+  ilman erillistä lupaa.
 
 ### Tentissä sallitut aineistot ja materiaalit
 
