@@ -37,8 +37,8 @@ Tämä sivu sisältää [Jyväskylän yliopiston ohjeet verkkotenttien suorittam
 - Tentti suoritetaan paikan päällä valvotussa luentosalissa Jyväskylän
   yliopiston Agora-rakennuksessa.
 - Tentti suoritetaan ensisijaisesti omalla henkilökohtaisella laitteella.
-  Ilmoita ilmoittautumisen yhteydessä, mikäli sinulla ei ole omaa tietokonetta,
-  niin järjestämme sinulle lainakoneen tenttipäiväksi.
+  Jos sinulla ei ole omaa tietokonetta, valvoja vie sinut mikroluokkaan ennen
+  tentin alkamista.
 - Tentti alkaa salissa, kun valvoja antaa luvan aloittaa tentin.
 - Tenttisuorituksen päätteeksi opiskelijan on todistettava henkilöllisyytensä
   ennen salista poistumista.
@@ -57,6 +57,9 @@ Tämä sivu sisältää [Jyväskylän yliopiston ohjeet verkkotenttien suorittam
   avaamaan tehtävienhallintaa.
 - Valvojalla on oikeus pyytää opiskelijaa todistamaan henkilöllisyytensä tentin
   aikana.
+- Kesken tentin Zoom-puhelusta saa poistua vain valvojan luvalla. Kun olet
+  päättänyt tentin ja henkilöllisyytesi on tarkistettu, saat poistua Zoomista
+  ilman erillistä lupaa.
 
 ### Tentissä sallitut aineistot ja materiaalit
 
@@ -68,8 +71,7 @@ Tämä sivu sisältää [Jyväskylän yliopiston ohjeet verkkotenttien suorittam
 - Tentin aikana ainoa sallittu hakukone on [DuckDuckGo](https://duckduckgo.com),
   jonka [tekoälyominaisuudet](https://duckduckgo.com/settings#aifeatures) tulee
   kytkeä pois päältä.
-- Tentin aikana saa käyttää Rideria, Visual Studiota, tai vastaavaa
-  kehitysympäristöä.
+- Tentin aikana saa käyttää IntelliJ IDEAa tai vastaavaa kehitysympäristöä.
 - Tentin aikana saa käyttää Visual Studio Codea, Sublime Textia, tai vastaavaa
   tekstieditoria.
 - Tentin aikana saa käyttää itse tehtyjä sähköisiä tai paperille kirjoitettuja
