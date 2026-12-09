@@ -139,6 +139,12 @@ puolella.
 
 ```mermaid
 classDiagram
+accDescr {
+    Luokka Valo perii abstraktin luokan Laite ja toteuttaa rajapinnan
+    Saadettava. Rajapinnassa Saadettava on metodi asetaArvo. Luokassa Laite on
+    abstraktit metodit vaihdaTilaa ja raportoiTila. Luokassa Valo on
+    attribuutti kirkkaus sekä metodit asetaArvo, vaihdaTilaa ja raportoiTila.
+}
 class Saadettava {
     <<interface>>
     +asetaArvo(arvo: int) void
