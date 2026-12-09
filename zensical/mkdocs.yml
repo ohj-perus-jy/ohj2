@@ -20,3 +20,9 @@ copyright: >-
 
 # Muokkauslinkin repo; edit_uri tulee pohjasta.
 repo_url: https://github.com/ohj-perus-jy/ohj2
+
+# Saavutettavuusselosteen sivu (src/saavutettavuus.md); linkki siihen tulee
+# joka sivun alatunnisteeseen (tyokalut: overrides/partials/copyright.html).
+# nav.yml:n extra yhdistyy tähän.
+extra:
+  accessibility: saavutettavuus/
