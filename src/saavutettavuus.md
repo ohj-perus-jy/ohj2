@@ -1,10 +1,5 @@
 # Saavutettavuusseloste
 
-!!! warning "Luonnos"
-
-    Tämä seloste on luonnos, jota ei ole vielä hyväksytty. Yhteystiedot ja
-    sanamuodot tarkistetaan ennen julkaisua.
-
 Tämä seloste koskee Ohjelmointi 2 -kurssin oppimateriaalia osoitteessa
 <https://ohjelmointi2.it.jyu.fi/>. Seloste on laadittu 9.12.2026.
 
@@ -73,8 +68,7 @@ Jos huomaat sivustolla saavutettavuusongelmia, anna ensin palautetta meille.
 Jos et ole tyytyväinen saamaasi vastaukseen tai et saa vastausta kahden viikon
 aikana, voit tehdä ilmoituksen valvontaviranomaiselle.
 
-- Liikenne- ja viestintävirasto Traficom, Digitaalisen saavutettavuuden
-  valvontayksikkö
+- Liikenne- ja viestintävirasto Traficom, Saavutettavuusvalvonta
 - Verkkosivu: <https://www.saavutettavuusvaatimukset.fi>
 - Sähköposti: `saavutettavuus@traficom.fi`
 - Puhelin (vaihde): 029 534 5000
