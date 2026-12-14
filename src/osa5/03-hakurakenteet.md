@@ -338,16 +338,18 @@ mutta lisätty tietorakenne vie hieman enemmän muistia.
 
 `LinkedHashMap` sopii hyvin esimerkiksi verkkokaupan viimeksi katsottujen
 tuotteiden tallentamiseen. Tuote voidaan hakea nopeasti avaimena toimivan
-tuotetunnuksen perusteella, mutta samalla tuotteet säilyvät siinä järjestyksessä
-kuin käyttäjä on niitä katsonut. Tämä tekee rakenteesta käytännöllisen silloin,
-kun tarvitaan sekä nopeaa hakua että alkioiden läpikäyntiä niiden lisäysjärjestyksessä.
+tuotetunnuksen perusteella, mutta samalla tuotteet säilyvät siinä järjestyksessä,
+jossa käyttäjä katsoi niitä ensimmäisen kerran. Tämä tekee rakenteesta
+käytännöllisen silloin, kun tarvitaan sekä nopeaa hakua että alkioiden
+läpikäyntiä niiden lisäysjärjestyksessä.
 
 ## TreeMap
 
 `TreeMap` eroaa edellisistä siten, että se käyttää hajautustaulun sijaan
 puurakennetta sisäisenä tietorakenteenaan. Se toteuttaa `SortedMap`- ja
 `NavigableMap`-rajapinnat. `SortedMap` takaa, että avaimet ovat aina
-**luonnollisessa järjestyksessä**, ja `NavigableMap` lisää tähän mahdollisuuden 
+**luonnollisessa järjestyksessä**, ellei rakenteelle anneta omaa
+`Comparator`-vertailijaa. `NavigableMap` lisää tähän mahdollisuuden
 etsiä esimerkiksi lähintä avainta tietyn arvon ylä- tai alapuolelta. Muista
 tässä osassa mainituista hakurakenteista poiketen `TreeMap` ei salli
 `null`-arvoa avaimena, sillä sitä ei voitaisi vertailla muihin avaimiin
