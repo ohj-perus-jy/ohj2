@@ -340,8 +340,7 @@ mutta lisätty tietorakenne vie hieman enemmän muistia.
 tuotteiden tallentamiseen. Tuote voidaan hakea nopeasti avaimena toimivan
 tuotetunnuksen perusteella, mutta samalla tuotteet säilyvät siinä järjestyksessä
 kuin käyttäjä on niitä katsonut. Tämä tekee rakenteesta käytännöllisen silloin,
-kun tarvitaan sekä nopeaa hakua että käyttäjälle näytettävää, luonnollista
-järjestystä.
+kun tarvitaan sekä nopeaa hakua että alkioiden läpikäyntiä niiden lisäysjärjestyksessä.
 
 ## TreeMap
 
