@@ -338,16 +338,16 @@ alle 18 vuotta, ja lopuksi tulostetaan nimet aakkosjärjestyksessä.
 //-public class TiedostonLukijaStream {
 //-    static void main() {
 //-        try {
-List<String> nimet = Files.lines(Paths.get("data.csv"))
-        .skip(1) // Ohitetaan otsikkorivi
-        .map(line -> line.split(",")) // Pilkotaan rivi sarakkeiksi
-// HIGHLIGHT_GREEN_BEGIN
-        .filter(parts -> Integer.parseInt(parts[1]) >= 18) // Suodatetaan alle 18-vuotiaat
-        .map(parts -> parts[0]) // Otetaan vain nimi
-        .sorted() // Järjestetään nimet aakkosjärjestykseen
-        .toList(); // Kerätään tulokset listaksi
-nimet.forEach(IO::println); // Tulostetaan nimet
-// HIGHLIGHT_GREEN_END
+            List<String> nimet = Files.lines(Paths.get("data.csv"))
+                    .skip(1) // Ohitetaan otsikkorivi
+                    .map(line -> line.split(",")) // Pilkotaan rivi sarakkeiksi
+            // HIGHLIGHT_GREEN_BEGIN
+                    .filter(parts -> Integer.parseInt(parts[1]) >= 18) // Suodatetaan alle 18-vuotiaat
+                    .map(parts -> parts[0]) // Otetaan vain nimi
+                    .sorted() // Järjestetään nimet aakkosjärjestykseen
+                    .toList(); // Kerätään tulokset listaksi
+            nimet.forEach(IO::println); // Tulostetaan nimet
+            // HIGHLIGHT_GREEN_END
 //-        } catch (IOException e) {
 //-            IO.println("Tiedostoa ei löydy tai sitä ei voi lukea: " + e.getMessage());
 //-        }

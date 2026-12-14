@@ -59,18 +59,18 @@ Listan rakentelu "käsin" näyttäisi seuraavalta.
 //-        this.arvo = arvo;
 //-    }
 //-}
-//- 
-//- int pituus(Solmu solmu) {
-//-     if (solmu == null) return 0;           // perustapaus
-//-     return 1 + pituus(solmu.seuraava);     // rekursiivinen tapaus
-//- }
+//-
+//-int pituus(Solmu solmu) {
+//-    if (solmu == null) return 0;           // perustapaus
+//-    return 1 + pituus(solmu.seuraava);     // rekursiivinen tapaus
+//-}
 //-void main() {
-Solmu eka = new Solmu(10);
-eka.seuraava = new Solmu(20);
-eka.seuraava.seuraava = new Solmu(30);
+    Solmu eka = new Solmu(10);
+    eka.seuraava = new Solmu(20);
+    eka.seuraava.seuraava = new Solmu(30);
 
-int n = pituus(eka); // n == 3
-IO.println(n);
+    int n = pituus(eka); // n == 3
+    IO.println(n);
 //-}
 ```
 

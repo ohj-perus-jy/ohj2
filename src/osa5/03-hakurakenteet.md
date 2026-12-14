@@ -28,16 +28,16 @@ kutsutaankin useissa ohjelmointikielissä nimellä *sanakirja* (engl.
 
 ```java
 //-void main() {
-// Luodaan avain-arvo-pareja.
-Map<String, String> opiskelijat = Map.of(
-  "123", "Joni",
-  "555", "Maija",
-  "789", "Mikko"
-);
+  // Luodaan avain-arvo-pareja.
+  Map<String, String> opiskelijat = Map.of(
+    "123", "Joni",
+    "555", "Maija",
+    "789", "Mikko"
+  );
 
-// Voimme pyytää avaimen avulla opiskelijan tietoja suoraan käymättä
-// koko tietorakennetta läpi.
-IO.println("Opiskelija, jonka numero on 123: " + opiskelijat.get("123"));
+  // Voimme pyytää avaimen avulla opiskelijan tietoja suoraan käymättä
+  // koko tietorakennetta läpi.
+  IO.println("Opiskelija, jonka numero on 123: " + opiskelijat.get("123"));
 //-}
 ```
 
@@ -84,17 +84,17 @@ palauttavat `null`.
 
 ```java
 //-void main() {
-Map<String, Integer> arvosanat = new HashMap<>();
+    Map<String, Integer> arvosanat = new HashMap<>();
 
-// Lisää tai korvaa arvon.
-arvosanat.put("Maija", 3);
-arvosanat.put("Maija", 5); // Palauttaa 3 ja korvaa alkuperäisen.
+    // Lisää tai korvaa arvon.
+    arvosanat.put("Maija", 3);
+    arvosanat.put("Maija", 5); // Palauttaa 3 ja korvaa alkuperäisen.
 
-// Lisää arvon vain, jos avainta ei ole vielä tietorakenteessa.
-arvosanat.putIfAbsent("Joni", 1);
-arvosanat.putIfAbsent("Joni", 0); // Palauttaa 1, mutta ei korvaa alkuperäistä.
+    // Lisää arvon vain, jos avainta ei ole vielä tietorakenteessa.
+    arvosanat.putIfAbsent("Joni", 1);
+    arvosanat.putIfAbsent("Joni", 0); // Palauttaa 1, mutta ei korvaa alkuperäistä.
 
-IO.println(arvosanat);
+    IO.println(arvosanat);
 //-}
 ```
 
@@ -105,14 +105,14 @@ se palauttaa `null`.
 
 ```java
 //-void main() {
-Map<String, Integer> arvosanat = new HashMap<>();
-arvosanat.put("Maija", 5);
-arvosanat.put("Joni", 5);
+    Map<String, Integer> arvosanat = new HashMap<>();
+    arvosanat.put("Maija", 5);
+    arvosanat.put("Joni", 5);
 
-// Poistaa avain-arvo-parin, jonka avain on "Joni".
-arvosanat.remove("Joni");
+    // Poistaa avain-arvo-parin, jonka avain on "Joni".
+    arvosanat.remove("Joni");
 
-IO.println(arvosanat);
+    IO.println(arvosanat);
 //-}
 ```
 
@@ -124,17 +124,17 @@ Avainta vastaavan arvon hakemiseen voidaan käyttää `get` ja
 
 ```java
 //-void main() {
-Map<String, Integer> arvosanat = new HashMap<>();
-arvosanat.put("Maija", 5);
+    Map<String, Integer> arvosanat = new HashMap<>();
+    arvosanat.put("Maija", 5);
 
-// Arvo on 5.
-IO.println("Maijan arvosana: " + arvosanat.get("Maija")); 
+    // Arvo on 5.
+    IO.println("Maijan arvosana: " + arvosanat.get("Maija")); 
 
-// Avainta ei ole, joten arvo on null.
-IO.println("Jonin arvosana: " + arvosanat.get("Joni")); 
+    // Avainta ei ole, joten arvo on null.
+    IO.println("Jonin arvosana: " + arvosanat.get("Joni")); 
 
-// Käytetään oletusarvoa 0.
-IO.println("Jonin arvosana: " + arvosanat.getOrDefault("Joni", 0)); 
+    // Käytetään oletusarvoa 0.
+    IO.println("Jonin arvosana: " + arvosanat.getOrDefault("Joni", 0)); 
 //-}
 ```
 
@@ -144,14 +144,14 @@ Voimme myös tarkistaa, sisältääkö tietorakenne tietyn avaimen tai arvon
 
 ```java
 //-void main() {
-Map<String, Integer> arvosanat = new HashMap<>();
-arvosanat.put("Maija", 5);
+    Map<String, Integer> arvosanat = new HashMap<>();
+    arvosanat.put("Maija", 5);
 
-IO.println(arvosanat.containsKey("Maija")); // true
-IO.println(arvosanat.containsKey("Matti")); // false
+    IO.println(arvosanat.containsKey("Maija")); // true
+    IO.println(arvosanat.containsKey("Matti")); // false
 
-IO.println(arvosanat.containsValue(5)); // true
-IO.println(arvosanat.containsKey(0)); // false
+    IO.println(arvosanat.containsValue(5)); // true
+    IO.println(arvosanat.containsKey(0)); // false
 //-}
 ```
 
@@ -163,11 +163,11 @@ onko tietorakenne tyhjä.
 
 ```java
 //-void main() {
-Map<String, Integer> arvosanat = new HashMap<>();
-arvosanat.put("Maija", 5);
+    Map<String, Integer> arvosanat = new HashMap<>();
+    arvosanat.put("Maija", 5);
 
-IO.println("Alkioita: " + arvosanat.size()); // 1
-IO.println("Tyhjä: " + arvosanat.isEmpty()); // false
+    IO.println("Alkioita: " + arvosanat.size()); // 1
+    IO.println("Tyhjä: " + arvosanat.isEmpty()); // false
 //-}
 ```
 
@@ -183,26 +183,26 @@ jossa `K` ja `V` vastaavat tietorakenteen avaimen ja arvon tyyppejä.
 
 ```java
 //-void main() {
-Map<String, Integer> arvosanat = new HashMap<>();
-arvosanat.put("Maija", 3);
-arvosanat.put("Matti", 4);
+  Map<String, Integer> arvosanat = new HashMap<>();
+  arvosanat.put("Maija", 3);
+  arvosanat.put("Matti", 4);
 
-// Käydään läpi kaikki avaimet. Voimme avaimen perusteella hakea 
-// myös sitä vastaavan arvon tulostettavaksi.
-for (String avain : arvosanat.keySet()) {
-  IO.println(avain + " : " + arvosanat.get(avain));
-}
+  // Käydään läpi kaikki avaimet. Voimme avaimen perusteella hakea 
+  // myös sitä vastaavan arvon tulostettavaksi.
+  for (String avain : arvosanat.keySet()) {
+    IO.println(avain + " : " + arvosanat.get(avain));
+  }
 
-// Käydään läpi kaikki arvot. Arvon avulla emme pääse käsiksi 
-// avaimeen, joten emme voi sitä tulostaa.
-for (Integer arvo : arvosanat.values()) { 
-  IO.println(arvo);
-}
+  // Käydään läpi kaikki arvot. Arvon avulla emme pääse käsiksi 
+  // avaimeen, joten emme voi sitä tulostaa.
+  for (Integer arvo : arvosanat.values()) { 
+    IO.println(arvo);
+  }
 
-// Käydään läpi kaikki avain-arvo-parit.
-for (Map.Entry<String, Integer> pari : arvosanat.entrySet()) { 
-  IO.println(pari.getKey() + " : " + pari.getValue());
-}
+  // Käydään läpi kaikki avain-arvo-parit.
+  for (Map.Entry<String, Integer> pari : arvosanat.entrySet()) { 
+    IO.println(pari.getKey() + " : " + pari.getValue());
+  }
 //-}
 ```
 
@@ -312,27 +312,27 @@ mutta lisätty tietorakenne vie hieman enemmän muistia.
 
 ```java
 //-void main() {
-Map<String, Integer> hashmap = new HashMap<>();
-hashmap.put("Joni Virtanen", 20);
-hashmap.put("Maija Meikäläinen", 10);
-hashmap.put("Matti Korhonen", 5);
+    Map<String, Integer> hashmap = new HashMap<>();
+    hashmap.put("Joni Virtanen", 20);
+    hashmap.put("Maija Meikäläinen", 10);
+    hashmap.put("Matti Korhonen", 5);
 
-// Lisäysjärjestys ei säily.
-for (String key : hashmap.keySet()) {
-    IO.println(key + " : " + hashmap.get(key));
-}
+    // Lisäysjärjestys ei säily.
+    for (String key : hashmap.keySet()) {
+        IO.println(key + " : " + hashmap.get(key));
+    }
 
-IO.println();
+    IO.println();
 
-Map<String, Integer> linked = new LinkedHashMap<>();
-linked.put("Joni Virtanen", 20);
-linked.put("Maija Meikäläinen", 10);
-linked.put("Matti Korhonen", 5);
+    Map<String, Integer> linked = new LinkedHashMap<>();
+    linked.put("Joni Virtanen", 20);
+    linked.put("Maija Meikäläinen", 10);
+    linked.put("Matti Korhonen", 5);
 
-// Lisäysjärjestys säilyy.
-for (String key : linked.keySet()) {
-    IO.println(key + " : " + linked.get(key));
-}
+    // Lisäysjärjestys säilyy.
+    for (String key : linked.keySet()) {
+        IO.println(key + " : " + linked.get(key));
+    }
 //-}
 ```
 
@@ -360,15 +360,15 @@ operaatioiden aikavaativuus on $O(\log n)$.
 
 ```java
 //-void main() {
-Map<String, Integer> tree = new TreeMap<>();
-tree.put("Olli", 100);
-tree.put("Heikki", 200);
-tree.put("Anna", 300);
+    Map<String, Integer> tree = new TreeMap<>();
+    tree.put("Olli", 100);
+    tree.put("Heikki", 200);
+    tree.put("Anna", 300);
 
-// Tulostaa avaimen mukaisesti suuruusjärjestyksessä.
-for (String key : tree.keySet()) {
-    IO.println(key + " : " + tree.get(key));
-}
+    // Tulostaa avaimen mukaisesti suuruusjärjestyksessä.
+    for (String key : tree.keySet()) {
+        IO.println(key + " : " + tree.get(key));
+    }
 //-}
 ```
 
@@ -377,22 +377,22 @@ avaimia tai pareja eri tavoin avainten järjestykseen perustuen.
 
 ```java
 //-void main() {
-NavigableMap<String, Integer> tree = new TreeMap<>();
-tree.put("B", 2);
-tree.put("H", 3);
-tree.put("A", 1);
-tree.put("Q", 1);
+    NavigableMap<String, Integer> tree = new TreeMap<>();
+    tree.put("B", 2);
+    tree.put("H", 3);
+    tree.put("A", 1);
+    tree.put("Q", 1);
 
-// Tulostetaan pienin ja suurin avain.
-IO.println("Pienin avain: " + tree.firstKey());
-IO.println("Suurin avain: " + tree.lastKey()); 
+    // Tulostetaan pienin ja suurin avain.
+    IO.println("Pienin avain: " + tree.firstKey());
+    IO.println("Suurin avain: " + tree.lastKey()); 
 
-// Tulostetaan annettua avainta lähin pienempi ja suurempi avain.
-IO.println(tree.lowerKey("B")); 
-IO.println(tree.higherKey("B"));
+    // Tulostetaan annettua avainta lähin pienempi ja suurempi avain.
+    IO.println(tree.lowerKey("B")); 
+    IO.println(tree.higherKey("B"));
 
-// Palauttaa koko tietorakenteen käänteisessä järjestyksessä.
-IO.println(tree.descendingMap()); 
+    // Palauttaa koko tietorakenteen käänteisessä järjestyksessä.
+    IO.println(tree.descendingMap()); 
 //-}
 ```
 
@@ -400,15 +400,15 @@ Lisäksi `TreeMap` mahdollistaa alipuiden muodostamisen `subMap`-metodilla.
 
 ```java
 //-void main() {
-NavigableMap<String, Integer> tree = new TreeMap<>();
-tree.put("B", 2);
-tree.put("H", 3);
-tree.put("A", 1);
+    NavigableMap<String, Integer> tree = new TreeMap<>();
+    tree.put("B", 2);
+    tree.put("H", 3);
+    tree.put("A", 1);
 
-// Muodostetaan uusi hakurakenne alkioista, jotka ovat A-C välillä.
-// Parametrien true-arvot kertovat, että myös A ja C otetaan mukaan.
-Map<String, Integer> alipuu = tree.subMap("A", true, "C", true);
-IO.println(alipuu);
+    // Muodostetaan uusi hakurakenne alkioista, jotka ovat A-C välillä.
+    // Parametrien true-arvot kertovat, että myös A ja C otetaan mukaan.
+    Map<String, Integer> alipuu = tree.subMap("A", true, "C", true);
+    IO.println(alipuu);
 //-}
 ```
 

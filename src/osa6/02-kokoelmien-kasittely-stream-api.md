@@ -19,14 +19,14 @@ ratkaisun tavallisesti näin:
 
 ```java
 //-void main() {
-List<Integer> numeroita = List.of(508, 18, 17, -148, 67, 42, -41);
-int summa = 0;
-for (int numero : numeroita) {
-    if (numero % 2 == 0) {
-      summa += numero;
+    List<Integer> numeroita = List.of(508, 18, 17, -148, 67, 42, -41);
+    int summa = 0;
+    for (int numero : numeroita) {
+        if (numero % 2 == 0) {
+          summa += numero;
+        }
     }
-}
-IO.println("Summa: " + summa);
+    IO.println("Summa: " + summa);
 //-}
 ```
 
@@ -42,9 +42,9 @@ silmukan yhdellä rivillä:
 
 ```java
 //-void main() {
-List<Integer> numeroita = List.of(508, 18, 17, -148, 67, 42, -41);
-int summa = numeroita.stream().filter(i -> i % 2 == 0).mapToInt(Integer::intValue).sum();
-IO.println("Summa: " + summa);
+    List<Integer> numeroita = List.of(508, 18, 17, -148, 67, 42, -41);
+    int summa = numeroita.stream().filter(i -> i % 2 == 0).mapToInt(Integer::intValue).sum();
+    IO.println("Summa: " + summa);
 //-}
 ```
 
@@ -177,21 +177,21 @@ Yleisin tapa on luoda striimi suoraan kokoelmasta. Kaikilla Javan
 
 ```java
 //-void main() {
-List<String> hedelmia = List.of("omena", "päärynä", "appelsiini");
-Map<String, Integer> asukaslukuja = Map.of(
-  "Helsinki", 695526,
-  "Tampere", 263526,
-  "Jyväskylä", 149967
-);
-Set<String> automerkkeja = Set.of("BMW", "Audi", "Hyundai", "Volvo");
+  List<String> hedelmia = List.of("omena", "päärynä", "appelsiini");
+  Map<String, Integer> asukaslukuja = Map.of(
+    "Helsinki", 695526,
+    "Tampere", 263526,
+    "Jyväskylä", 149967
+  );
+  Set<String> automerkkeja = Set.of("BMW", "Audi", "Hyundai", "Volvo");
 
-Stream<String> hedelmiaStream = hedelmia.stream();
-Stream<Map.Entry<String, Integer>> asukaslukujaStream = asukaslukuja.entrySet().stream();
-Stream<String> automerkkejaStream = automerkkeja.stream();
+  Stream<String> hedelmiaStream = hedelmia.stream();
+  Stream<Map.Entry<String, Integer>> asukaslukujaStream = asukaslukuja.entrySet().stream();
+  Stream<String> automerkkejaStream = automerkkeja.stream();
 //-
-//-IO.println("Hedelmiä, jossa ei ole p-kirjainta: " + hedelmiaStream.filter(h -> !h.contains("p")).toList());
-//-IO.println("Kaupunki, jossa on eniten asukkaita: " + asukaslukujaStream.max(Comparator.comparing(Map.Entry::getValue)).get().getKey());
-//-IO.println("Automerkkien nimet yhdistettynä: " + automerkkejaStream.reduce("", (p, n) -> p + n));
+//-  IO.println("Hedelmiä, jossa ei ole p-kirjainta: " + hedelmiaStream.filter(h -> !h.contains("p")).toList());
+//-  IO.println("Kaupunki, jossa on eniten asukkaita: " + asukaslukujaStream.max(Comparator.comparing(Map.Entry::getValue)).get().getKey());
+//-  IO.println("Automerkkien nimet yhdistettynä: " + automerkkejaStream.reduce("", (p, n) -> p + n));
 //-}
 ```
 
@@ -199,14 +199,14 @@ Myös taulukoista voidaan luoda striimi `Arrays.stream`-metodilla:
 
 ```java
 //-void main() {
-int[] arvosanoja = {5, 1, 2, 3, 4, 5, 2, 5, 5, 4};
-String[] opettajat = {"Denis", "Antti-Jussi", "Sami", "Karri"};
+    int[] arvosanoja = {5, 1, 2, 3, 4, 5, 2, 5, 5, 4};
+    String[] opettajat = {"Denis", "Antti-Jussi", "Sami", "Karri"};
 
-IntStream arvosanojaStream = Arrays.stream(arvosanoja);
-Stream<String> opettajatStream = Arrays.stream(opettajat);
+    IntStream arvosanojaStream = Arrays.stream(arvosanoja);
+    Stream<String> opettajatStream = Arrays.stream(opettajat);
 //-
-//-IO.println("Arvosanojen keskiarvo: " + arvosanojaStream.average().getAsDouble());
-//-IO.println("Opettaja, jolla on pisin etunimi: " + opettajatStream.max(Comparator.comparing(String::length)).get());
+//-    IO.println("Arvosanojen keskiarvo: " + arvosanojaStream.average().getAsDouble());
+//-    IO.println("Opettaja, jolla on pisin etunimi: " + opettajatStream.max(Comparator.comparing(String::length)).get());
 //-}
 ```
 
@@ -226,9 +226,9 @@ määrän jälkeen:
 
 ```java
 //-void main() {
-Stream<String> risuaitoja = Stream.generate(() -> "#");
-List<String> kymmenenRisuaitaa = risuaitoja.limit(10).toList();
-IO.println(kymmenenRisuaitaa);
+    Stream<String> risuaitoja = Stream.generate(() -> "#");
+    List<String> kymmenenRisuaitaa = risuaitoja.limit(10).toList();
+    IO.println(kymmenenRisuaitaa);
 //-}
 ```
 
@@ -487,21 +487,21 @@ kokoelmaksi. Esimerkiksi `toList()` kerää striimin alkiot listaksi ja
 
 ```java
 //-void main() {
-List<Integer> arvosanoja = List.of(1, 4, 5, -1, 0, 15, 2, 4, 5);
+    List<Integer> arvosanoja = List.of(1, 4, 5, -1, 0, 15, 2, 4, 5);
 
-List<Integer> oikeitaArvosanoja = arvosanoja.stream()
-                                    .filter(i -> 1 <= i && i <= 5)
-                                    .sorted()
-                                    .toList();
+    List<Integer> oikeitaArvosanoja = arvosanoja.stream()
+                                        .filter(i -> 1 <= i && i <= 5)
+                                        .sorted()
+                                        .toList();
 
-int[] oikeitaArvosanojaTaulu = arvosanoja.stream()
-                                    .filter(i -> 1 <= i && i <= 5)
-                                    .mapToInt(i -> i.intValue())
-                                    .sorted()
-                                    .toArray();
+    int[] oikeitaArvosanojaTaulu = arvosanoja.stream()
+                                        .filter(i -> 1 <= i && i <= 5)
+                                        .mapToInt(i -> i.intValue())
+                                        .sorted()
+                                        .toArray();
 
-IO.println(oikeitaArvosanoja);
-IO.println(Arrays.toString(oikeitaArvosanojaTaulu));
+    IO.println(oikeitaArvosanoja);
+    IO.println(Arrays.toString(oikeitaArvosanojaTaulu));
 //-}
 ```
 
@@ -512,16 +512,16 @@ virheen:
 
 ```java,ignore
 //-void main() {
-List<Integer> arvosanoja = List.of(1, 4, 5, -1, 0, 15, 2, 4, 5);
+    List<Integer> arvosanoja = List.of(1, 4, 5, -1, 0, 15, 2, 4, 5);
 
-Stream<Integer> arvosanojaStream = arvosanoja.stream()
-                                       .filter(i -> 1 <= i && i <= 5)
-                                       .sorted();
-// toList() lopettaa striimin
-List<Integer> arvosanojaLista = arvosanojaStream.toList();
+    Stream<Integer> arvosanojaStream = arvosanoja.stream()
+                                           .filter(i -> 1 <= i && i <= 5)
+                                           .sorted();
+    // toList() lopettaa striimin
+    List<Integer> arvosanojaLista = arvosanojaStream.toList();
 
-// VIRHE: yritetään käyttää jo käytettyä striimiä
-long arvosanatLkm = arvosanojaStream.count();
+    // VIRHE: yritetään käyttää jo käytettyä striimiä
+    long arvosanatLkm = arvosanojaStream.count();
 //-}
 ```
 
@@ -534,9 +534,9 @@ suorittaa mielivaltaista koodia jokaiselle alkiolle:
 
 ```java
 //-void main() {
-IntStream.range(0, 10)      // Striimi kokonaisluvuista 0-9
-  .filter(i -> i % 2 == 1)  // Otetaan vain parittomat kokonaisluvut
-  .forEach(IO::println);    // Suoritetaan IO.println jokaiselle luvulle
+    IntStream.range(0, 10)      // Striimi kokonaisluvuista 0-9
+      .filter(i -> i % 2 == 1)  // Otetaan vain parittomat kokonaisluvut
+      .forEach(IO::println);    // Suoritetaan IO.println jokaiselle luvulle
 //-}
 ```
 
@@ -546,13 +546,13 @@ Kummatkin metodit ottavat parametrina `Comparator`-vertailijafunktion.
 
 ```java
 //-void main() {
-List<String> opet = List.of("Denis", "Antti-Jussi", "Sami", "Karri");
+    List<String> opet = List.of("Denis", "Antti-Jussi", "Sami", "Karri");
 
-Optional<String> pisinNimi = opet.stream().max(Comparator.comparing(String::length));
-Optional<String> lyhinNimi = opet.stream().min(Comparator.comparing(String::length));
+    Optional<String> pisinNimi = opet.stream().max(Comparator.comparing(String::length));
+    Optional<String> lyhinNimi = opet.stream().min(Comparator.comparing(String::length));
 
-IO.println("Pisin: " + pisinNimi);
-IO.println("Lyhin: " + lyhinNimi);
+    IO.println("Pisin: " + pisinNimi);
+    IO.println("Lyhin: " + lyhinNimi);
 //-}
 ```
 
@@ -566,13 +566,13 @@ epäonnistumista:
 
 ```java
 //-void main() {
-List<String> opet = List.of("Denis", "Antti-Jussi", "Sami", "Karri");
+    List<String> opet = List.of("Denis", "Antti-Jussi", "Sami", "Karri");
 
-Optional<String> pisinNimi = opet.stream()
-                    .filter(s -> s.startsWith("V"))
-                    .max(Comparator.comparing(String::length));
+    Optional<String> pisinNimi = opet.stream()
+                        .filter(s -> s.startsWith("V"))
+                        .max(Comparator.comparing(String::length));
 
-IO.println("Pisin: " + pisinNimi);
+    IO.println("Pisin: " + pisinNimi);
 //-}
 ```
 
@@ -582,17 +582,17 @@ Kun tiedetään, että arvo on olemassa, se voidaan hakea `get()`-metodilla:
 
 ```java
 //-void main() {
-List<String> opet = List.of("Denis", "Antti-Jussi", "Sami", "Karri");
+  List<String> opet = List.of("Denis", "Antti-Jussi", "Sami", "Karri");
 
-Optional<String> pisinNimi = opet.stream().max(Comparator.comparing(String::length));
+  Optional<String> pisinNimi = opet.stream().max(Comparator.comparing(String::length));
 
-if (pisinNimi.isPresent()) {
-  String nimi = pisinNimi.get();
+  if (pisinNimi.isPresent()) {
+    String nimi = pisinNimi.get();
 
-  IO.println("Pisin: " + nimi);
-} else {
-  IO.println("Annetuilla ehdoilla ei löytynyt yhtään nimeä");
-}
+    IO.println("Pisin: " + nimi);
+  } else {
+    IO.println("Annetuilla ehdoilla ei löytynyt yhtään nimeä");
+  }
 //-}
 ```
 
@@ -608,26 +608,26 @@ hinnaltaan 100 €:
 ```java
 // FILE: main.java
 //-void main() {
-List<Ostotapahtuma> ostotapahtumat = List.of(
-  new Ostotapahtuma(100.0, LocalDate.of(2025, Month.JANUARY, 2)),
-  new Ostotapahtuma(21.5, LocalDate.of(2025, Month.JULY, 3)),
-  new Ostotapahtuma(12.0, LocalDate.of(2025, Month.SEPTEMBER, 1)),
-  new Ostotapahtuma(5.25, LocalDate.of(2025, Month.SEPTEMBER, 12)),
-  new Ostotapahtuma(245.0, LocalDate.of(2025, Month.SEPTEMBER, 21)),
-  new Ostotapahtuma(342.0, LocalDate.of(2025, Month.OCTOBER, 2))
-);
+  List<Ostotapahtuma> ostotapahtumat = List.of(
+    new Ostotapahtuma(100.0, LocalDate.of(2025, Month.JANUARY, 2)),
+    new Ostotapahtuma(21.5, LocalDate.of(2025, Month.JULY, 3)),
+    new Ostotapahtuma(12.0, LocalDate.of(2025, Month.SEPTEMBER, 1)),
+    new Ostotapahtuma(5.25, LocalDate.of(2025, Month.SEPTEMBER, 12)),
+    new Ostotapahtuma(245.0, LocalDate.of(2025, Month.SEPTEMBER, 21)),
+    new Ostotapahtuma(342.0, LocalDate.of(2025, Month.OCTOBER, 2))
+  );
  
-Optional<Ostotapahtuma> tapahtuma = 
-                  ostotapahtumat.stream()
-                      .filter(o -> o.getPvm().getMonth() == Month.SEPTEMBER)
-                      .filter(o -> o.getHinta() > 100.0)
-                      .findFirst();
+  Optional<Ostotapahtuma> tapahtuma = 
+                    ostotapahtumat.stream()
+                        .filter(o -> o.getPvm().getMonth() == Month.SEPTEMBER)
+                        .filter(o -> o.getHinta() > 100.0)
+                        .findFirst();
 
-if (tapahtuma.isPresent()) {
-  IO.println(tapahtuma.get());
-} else {
-  IO.println("Tapahtumaa ei löytynyt");
-}
+  if (tapahtuma.isPresent()) {
+    IO.println(tapahtuma.get());
+  } else {
+    IO.println("Tapahtumaa ei löytynyt");
+  }
 
 //-}
 // FILE_END
@@ -674,8 +674,8 @@ seuraavia tilastometodeja:
 
 ```java
 //-void main() {
-IntStream lukuja = new Random().ints(20, 0, 100);
-IO.println(lukuja.summaryStatistics());
+    IntStream lukuja = new Random().ints(20, 0, 100);
+    IO.println(lukuja.summaryStatistics());
 //-}
 ```
 

@@ -42,14 +42,14 @@ Jos muuttujissa oli aiemmin jotain muita arvoja, ne korvataan uusilla.
 
 ```java
 //-void main() {
-double korkokerroin; // Muuttujan määrittely, double = desimaaliluku
-double paaoma; // Muuttujan määrittely
+    double korkokerroin; // Muuttujan määrittely, double = desimaaliluku
+    double paaoma; // Muuttujan määrittely
 
-korkokerroin = 0.05; // Arvon sijoitus muuttujaan
-paaoma = 150.0; // Arvon sijoitus muuttujaan
-//- IO.println("korkokerroin = " + korkokerroin);
-//- IO.println("paaoma = " + korkokerroin);
-//- }
+    korkokerroin = 0.05; // Arvon sijoitus muuttujaan
+    paaoma = 150.0; // Arvon sijoitus muuttujaan
+//-    IO.println("korkokerroin = " + korkokerroin);
+//-    IO.println("paaoma = " + korkokerroin);
+//-}
 ```
 
 Muuttujaa ei voi käyttää ennen kuin siihen sijoittaa arvon ainakin kerran.
@@ -68,13 +68,13 @@ osana sijoitettavaa lauseketta.
 
 ```java
 //-void main() {
-double korkokerroin = 0.05;
-double paaoma = 150.0;
+    double korkokerroin = 0.05;
+    double paaoma = 150.0;
 
-double paaomaKorolla = (1 + korkokerroin) * paaoma;
-//- IO.println("korkokerroin = " + korkokerroin);
-//- IO.println("paaoma = " + korkokerroin);
-//- IO.println("paaomaKorolla = " + paaomaKorolla);
+    double paaomaKorolla = (1 + korkokerroin) * paaoma;
+//-    IO.println("korkokerroin = " + korkokerroin);
+//-    IO.println("paaoma = " + korkokerroin);
+//-    IO.println("paaomaKorolla = " + paaomaKorolla);
 //-}
 ```
 
@@ -123,11 +123,11 @@ muuttujan tyypin lukualueen, luku *vuotaa yli* (engl. overflow) ja "pyörähtä�
 
 ```java
 //-void main() {
-int suuriLuku = 2000000000;
-IO.println("suuriLuku = " + suuriLuku);
+    int suuriLuku = 2000000000;
+    IO.println("suuriLuku = " + suuriLuku);
 
-suuriLuku += 1000000000;
-IO.println("suuriLuku = " + suuriLuku);
+    suuriLuku += 1000000000;
+    IO.println("suuriLuku = " + suuriLuku);
 //-}
 ```
 
@@ -299,23 +299,23 @@ arvoa. Eri tietotyypeillä on omat kirjoitussääntönsä literaaleille.
 
 ```java
 //-void main() {
-char merkki = 'A';
-//-IO.println("merkki = " + merkki);
+    char merkki = 'A';
+//-    IO.println("merkki = " + merkki);
 
-int luku = 123;
-//-IO.println("luku = " + luku);
-long isoLuku = 12345678901L;
-//-IO.println("isoLuku = " + isoLuku);
+    int luku = 123;
+//-    IO.println("luku = " + luku);
+    long isoLuku = 12345678901L;
+//-    IO.println("isoLuku = " + isoLuku);
 
-double liukuluku = -2.0;
-//-IO.println("liukuluku = " + liukuluku);
-float pieniLiukuluku = 2.0f;
-//-IO.println("pieniLiukuluku = " + pieniLiukuluku);
-double tieteellinenMuoto = 1.5e-2;
-//-IO.println("tieteellinenMuoto = " + tieteellinenMuoto);
+    double liukuluku = -2.0;
+//-    IO.println("liukuluku = " + liukuluku);
+    float pieniLiukuluku = 2.0f;
+//-    IO.println("pieniLiukuluku = " + pieniLiukuluku);
+    double tieteellinenMuoto = 1.5e-2;
+//-    IO.println("tieteellinenMuoto = " + tieteellinenMuoto);
 
-boolean totuusarvo = true;
-//-IO.println("totuusarvo = " + totuusarvo);
+    boolean totuusarvo = true;
+//-    IO.println("totuusarvo = " + totuusarvo);
 //-}
 ```
 
@@ -367,8 +367,8 @@ voi luoda kirjoittamalla merkkejä lainausmerkkien `"` väliin:
 
 ```java
 //-void main() {
-String jono = "Opiskelen ohjelmointia!";
-//-IO.println("jono = " + jono);
+    String jono = "Opiskelen ohjelmointia!";
+//-    IO.println("jono = " + jono);
 //-}
 ```
 Javassa merkkijono on muuttumaton. Jos yrität suorittaa jonkin operaation
@@ -377,11 +377,11 @@ muutu. Katsotaan tästä esimerkki:
 
 ```java
 //-void main() {
-String muuttumaton = "Tämä on muuttumaton.";
-IO.println("muuttumaton = " + muuttumaton);
+    String muuttumaton = "Tämä on muuttumaton.";
+    IO.println("muuttumaton = " + muuttumaton);
 
-muuttumaton.concat("Vai onko sittenkään?");
-IO.println("muuttumaton = " + muuttumaton);
+    muuttumaton.concat("Vai onko sittenkään?");
+    IO.println("muuttumaton = " + muuttumaton);
 //-}
 ```
 
@@ -391,13 +391,13 @@ arvoa voi muuttaa vain sijoittamalla:
 
 ```java
 //-void main() {
-String muuttumaton = "Tämä on muuttumaton.";
-//-IO.println("muuttumaton = " + muuttumaton);
+    String muuttumaton = "Tämä on muuttumaton.";
+//-    IO.println("muuttumaton = " + muuttumaton);
 
-// HIGHLIGHT_GREEN_BEGIN
-muuttumaton = muuttumaton.concat("Vai onko sittenkään?");
-// HIGHLIGHT_GREEN_END
-//-IO.println("muuttumaton = " + muuttumaton);
+    // HIGHLIGHT_GREEN_BEGIN
+    muuttumaton = muuttumaton.concat("Vai onko sittenkään?");
+    // HIGHLIGHT_GREEN_END
+//-    IO.println("muuttumaton = " + muuttumaton);
 //-}
 ```
 
@@ -540,12 +540,12 @@ asettaa käyttäen sijoituslausetta seuraavasti:
 
 ```java
 //-void main() {
-int[] arvosanat = new int[4];
-arvosanat[0] = 4;
-arvosanat[1] = 2;
-arvosanat[2] = 2;
-arvosanat[3] = 5;
-//-IO.println("arvosanat = " + Arrays.toString(arvosanat));
+    int[] arvosanat = new int[4];
+    arvosanat[0] = 4;
+    arvosanat[1] = 2;
+    arvosanat[2] = 2;
+    arvosanat[3] = 5;
+//-    IO.println("arvosanat = " + Arrays.toString(arvosanat));
 //-}
 ```
 
@@ -558,8 +558,8 @@ Jos alkioiden arvot tunnetaan etukäteen, taulukon voi myös luoda seuraavasti.
 
 ```java
 //-void main () {
-int[] arvosanat = new int[] {4, 2, 2, 5};
-//-IO.println("arvosanat = " + Arrays.toString(arvosanat));
+    int[] arvosanat = new int[] {4, 2, 2, 5};
+//-    IO.println("arvosanat = " + Arrays.toString(arvosanat));
 //-}
 ```
 
@@ -568,8 +568,8 @@ on myös sallittua pudottaa pois, jolloin yllä olevaa voi vielä hieman tiivist
 
 ```java
 //-void main () {
-int[] arvosanat = {4, 2, 2, 5};
-//-IO.println("arvosanat = " + Arrays.toString(arvosanat));
+    int[] arvosanat = {4, 2, 2, 5};
+//-    IO.println("arvosanat = " + Arrays.toString(arvosanat));
 //-}
 ```
 
@@ -592,9 +592,9 @@ Lisäksi taulukon voi tulostaa käyttämällä `Arrays.toString`-metodia (ks.
 
 ```java
 //-void main() {
-int[] arvosanat = new int[] {4, 2, 2, 5};
-IO.println("Taulukon pituus: " + arvosanat.length);
-IO.println("Taulukon sisältö: " + Arrays.toString(arvosanat));
+    int[] arvosanat = new int[] {4, 2, 2, 5};
+    IO.println("Taulukon pituus: " + arvosanat.length);
+    IO.println("Taulukon sisältö: " + Arrays.toString(arvosanat));
 //-}
 ```
 
@@ -606,26 +606,26 @@ ovat taulukot, eli `Tyyppi[][]`:
 
 ```java
 //-void main() {
-int[][] taulukko2D = new int[][] {
-    new int[] {1, 2, 3},
-    new int[] {4, 5, 6, 7},
-    new int[] {8, 9, 0},
-};
+    int[][] taulukko2D = new int[][] {
+        new int[] {1, 2, 3},
+        new int[] {4, 5, 6, 7},
+        new int[] {8, 9, 0},
+    };
 
-// Taulukon pituus on tässä siten taulukkojen lukumäärä, eli "rivien" määrä.
-IO.println("Taulukossa on " + taulukko2D.length + " taulukkoa.");
+    // Taulukon pituus on tässä siten taulukkojen lukumäärä, eli "rivien" määrä.
+    IO.println("Taulukossa on " + taulukko2D.length + " taulukkoa.");
 
-// Indeksointi toimii normaalisti; alkiona on nyt kokonainen taulukko
-IO.println("taulukko2D[0] on taulukko: " + Arrays.toString(taulukko2D[0]));
-IO.println("taulukko2D[1] on taulukko: " + Arrays.toString(taulukko2D[1]));
-IO.println("taulukko2D[2] on taulukko: " + Arrays.toString(taulukko2D[2]));
+    // Indeksointi toimii normaalisti; alkiona on nyt kokonainen taulukko
+    IO.println("taulukko2D[0] on taulukko: " + Arrays.toString(taulukko2D[0]));
+    IO.println("taulukko2D[1] on taulukko: " + Arrays.toString(taulukko2D[1]));
+    IO.println("taulukko2D[2] on taulukko: " + Arrays.toString(taulukko2D[2]));
 
-// Myös yksittäisen taulukon indeksointi toimii normaalisti,
-// mutta huomaa syntaksi!
-int ensimmainenAlkio = taulukko2D[0][0];
-IO.println("Ensimmäisen rivin ensimmäinen alkio: " + ensimmainenAlkio);
+    // Myös yksittäisen taulukon indeksointi toimii normaalisti,
+    // mutta huomaa syntaksi!
+    int ensimmainenAlkio = taulukko2D[0][0];
+    IO.println("Ensimmäisen rivin ensimmäinen alkio: " + ensimmainenAlkio);
 
-IO.println("Rivillä 2 (indeksi 1) kolmas alkio (indeksi 2) on: " + taulukko2D[1][2]);
+    IO.println("Rivillä 2 (indeksi 1) kolmas alkio (indeksi 2) on: " + taulukko2D[1][2]);
 //-}
 ```
 
@@ -763,8 +763,8 @@ viitetietotyyppi.
 
 
     //-void main() {
-    ArrayList<String> nimet = new ArrayList<String>(List.of("Matti", "Teppo"));
-    //-IO.println("nimet = " + nimet);
+        ArrayList<String> nimet = new ArrayList<String>(List.of("Matti", "Teppo"));
+    //-    IO.println("nimet = " + nimet);
     //-}
     ```
 
@@ -774,8 +774,8 @@ viitetietotyyppi.
 
 
     //-void main() {
-    List<String> nimet = new ArrayList<String>(List.of("Matti", "Teppo"));
-    //-IO.println("nimet = " + nimet);
+        List<String> nimet = new ArrayList<String>(List.of("Matti", "Teppo"));
+    //-    IO.println("nimet = " + nimet);
     //-}
     ```
 
@@ -784,10 +784,10 @@ viitetietotyyppi.
 
     ```java
     //-void main() {
-    // Kääntäjä päättelee, että ArrayList<> = ArrayList<String> 
-    // muuttujan tyypin perusteella
-    List<String> nimet = new ArrayList<>(List.of("Matti", "Teppo"));
-    //-IO.println("nimet = " + nimet);
+        // Kääntäjä päättelee, että ArrayList<> = ArrayList<String> 
+        // muuttujan tyypin perusteella
+        List<String> nimet = new ArrayList<>(List.of("Matti", "Teppo"));
+    //-    IO.println("nimet = " + nimet);
     //-}
     ```
 

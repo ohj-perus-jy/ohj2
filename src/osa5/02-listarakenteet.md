@@ -14,12 +14,12 @@ henkilöllä voi olla sama nimi.
 
 ```java
 //-void main() {
-List<String> opiskelijat = new ArrayList<>();
-opiskelijat.add("Aino");
-opiskelijat.add("Ville");
-opiskelijat.add("Aino");
+    List<String> opiskelijat = new ArrayList<>();
+    opiskelijat.add("Aino");
+    opiskelijat.add("Ville");
+    opiskelijat.add("Aino");
 
-IO.println(opiskelijat.get(1)); // Ville
+    IO.println(opiskelijat.get(1)); // Ville
 //-}
 ```
 
@@ -35,12 +35,12 @@ automaattisesti yhden askeleen eteenpäin.
 
 ```java
 //-void main() {
-List<String> opiskelijat = new ArrayList<>();
-opiskelijat.add("Aino");
-opiskelijat.add("Ville");
-opiskelijat.add("Aino");
-opiskelijat.remove("Ville");
-IO.println(opiskelijat);
+    List<String> opiskelijat = new ArrayList<>();
+    opiskelijat.add("Aino");
+    opiskelijat.add("Ville");
+    opiskelijat.add("Aino");
+    opiskelijat.remove("Ville");
+    IO.println(opiskelijat);
 //-}
 ```
 

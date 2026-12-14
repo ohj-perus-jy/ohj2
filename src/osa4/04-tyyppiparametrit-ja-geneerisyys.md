@@ -14,23 +14,23 @@ kertaa, voisimme kirjoittaa koodin näin.
 
 ```java
 //-void main() {
-int[] taulukko1 = {2, 3, 4};
-// Etsitään luku 3
-for (int i = 0; i < taulukko1.length; i++) {
-    if (taulukko1[i] == 3) {
-        IO.println("Luku 3 on ekan kerran indeksissä " + i);
-        break;
+    int[] taulukko1 = {2, 3, 4};
+    // Etsitään luku 3
+    for (int i = 0; i < taulukko1.length; i++) {
+        if (taulukko1[i] == 3) {
+            IO.println("Luku 3 on ekan kerran indeksissä " + i);
+            break;
+        }
     }
-}
 
-int[] taulukko2 = {-20, 10, 2, 1};
-// Etsitään luku 2
-for (int i = 0; i < taulukko2.length; i++) {
-    if (taulukko2[i] == 2) {
-        IO.println("Luku 2 on ekan kerran indeksissä " + i);
-        break;
+    int[] taulukko2 = {-20, 10, 2, 1};
+    // Etsitään luku 2
+    for (int i = 0; i < taulukko2.length; i++) {
+        if (taulukko2[i] == 2) {
+            IO.println("Luku 2 on ekan kerran indeksissä " + i);
+            break;
+        }
     }
-}
 //-}
 ```
 
@@ -309,31 +309,31 @@ tahansa tyyppejä, ilman, että meidän tarvitsee kirjoittaa erillisiä luokkia
 jokaista käyttötarkoitusta varten. Alla esimerkki
 
 ```java
-//- public class Pari<T, U> {
-//-     private T eka;
-//-     private U toka;
-//- 
-//-     public Pari(T eka, U toka) {
-//-       this.eka = eka;
-//-       this.toka = toka;
-//-     }
-//- 
-//-     public T getEka() {
-//-       return eka;
-//-     }
-//- 
-//-     public U getToka() {
-//-       return toka;
-//-     }
-//- 
-//-     public void setEka(T eka) {
-//-       this.eka = eka;
-//-     }
-//- 
-//-     public void setToka(U toka) {
-//-       this.toka = toka;
-//-     }
-//- }
+//-public class Pari<T, U> {
+//-    private T eka;
+//-    private U toka;
+//-
+//-    public Pari(T eka, U toka) {
+//-      this.eka = eka;
+//-      this.toka = toka;
+//-    }
+//-
+//-    public T getEka() {
+//-      return eka;
+//-    }
+//-
+//-    public U getToka() {
+//-      return toka;
+//-    }
+//-
+//-    public void setEka(T eka) {
+//-      this.eka = eka;
+//-    }
+//-
+//-    public void setToka(U toka) {
+//-      this.toka = toka;
+//-    }
+//-}
 void main() {
     Pari<String, Integer> nimiJaIka = new Pari<>("Matti", 30);
     IO.println("Nimi: " + nimiJaIka.getEka() + ", Ikä: " + nimiJaIka.getToka());

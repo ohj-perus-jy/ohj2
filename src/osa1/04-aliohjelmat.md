@@ -321,9 +321,9 @@ tavallisista kommenteista. Dokumentaatiokommentit alkavat `/**` ja päättyvät
 `*/`, eli ovat syntaksiltaan hyvin lähellä monirivistä kommenttia.
 
 ```java
-//- void main() {
-//-   IO.println("summa(1, 2) ==> " + summa(1, 2));
-//- }
+//-void main() {
+//-  IO.println("summa(1, 2) ==> " + summa(1, 2));
+//-}
 //-
 /**
  * Laskee kahden kokonaisluvun summan.

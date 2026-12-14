@@ -37,11 +37,11 @@ nähdä vain kyseiseen kategoriaan kuuluvat tehtävät.
 // FILE: Tehtava.java
 package fi.jyu.ohj2.esimerkit.filteredlist;
 
-//- import javafx.beans.property.ObjectProperty;
-//- import javafx.beans.property.SimpleObjectProperty;
-//- import javafx.beans.property.SimpleStringProperty;
-//- import javafx.beans.property.StringProperty;
-//- 
+//-import javafx.beans.property.ObjectProperty;
+//-import javafx.beans.property.SimpleObjectProperty;
+//-import javafx.beans.property.SimpleStringProperty;
+//-import javafx.beans.property.StringProperty;
+//-
 public class Tehtava {
 
     private final StringProperty otsikko = new SimpleStringProperty();
@@ -86,9 +86,9 @@ public class Tehtava {
 // FILE: Kategoria.java
 package fi.jyu.ohj2.esimerkit.filteredlist;
 
-//- import javafx.beans.property.SimpleStringProperty;
-//- import javafx.beans.property.StringProperty;
-//- 
+//-import javafx.beans.property.SimpleStringProperty;
+//-import javafx.beans.property.StringProperty;
+//-
 public class Kategoria {
 
     private final StringProperty nimi = new SimpleStringProperty();

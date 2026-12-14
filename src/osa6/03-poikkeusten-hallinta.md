@@ -375,17 +375,17 @@ henkilöiden tietoja luettaisiin ulkoisesta lähteestä, ja jokin tietue olisi
 puutteellinen, mutta se siitä huolimatta lisättäisiin listalle.
 
 ```java
-//- public class Henkilo {
-//-     private String nimi;
-//- 
-//-     public Henkilo(String nimi) {
-//-         this.nimi = nimi;
-//-     }
-//- 
-//-     public String getNimi() {
-//-         return nimi;
-//-     }
-//- }
+//-public class Henkilo {
+//-    private String nimi;
+//-
+//-    public Henkilo(String nimi) {
+//-        this.nimi = nimi;
+//-    }
+//-
+//-    public String getNimi() {
+//-        return nimi;
+//-    }
+//-}
 void main() {
     List<Henkilo> henkilot = new ArrayList<>();
     henkilot.add(new Henkilo("Antti-Jussi"));

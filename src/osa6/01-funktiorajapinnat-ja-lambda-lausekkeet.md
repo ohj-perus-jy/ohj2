@@ -106,8 +106,8 @@ täsmäävät rajapinnan ainoan metodin kanssa. Jos yritämme tulostaa
 //-}
 //-
 //-void main() {
-NumeroFunktio funktio = this::kerroKahdella;
-IO.println(funktio);
+    NumeroFunktio funktio = this::kerroKahdella;
+    IO.println(funktio);
 //-}
 ```
 
@@ -312,13 +312,13 @@ parametrina kokonaisluvun, eikä tätä tarvitse erikseen mainita lambdalausekke
 //-}
 //-
 //-void main() {
-NumeroFunktio funktio = (luku) -> {
-    return luku * 2;
-};
-//-IO.println(funktio.laske(1));
-//-IO.println(funktio.laske(2));
-//-IO.println(funktio.laske(3));
-//-IO.println(funktio.laske(4));
+    NumeroFunktio funktio = (luku) -> {
+        return luku * 2;
+    };
+//-    IO.println(funktio.laske(1));
+//-    IO.println(funktio.laske(2));
+//-    IO.println(funktio.laske(3));
+//-    IO.println(funktio.laske(4));
 //-}
 ```
 
@@ -331,11 +331,11 @@ Toiseksi, jos lambdalausekkeen runko sisältää vain yhden lauseen, aaltosulut 
 //-}
 //-
 //-void main() {
-NumeroFunktio funktio = (luku) -> luku * 2;
-//-IO.println(funktio.laske(1));
-//-IO.println(funktio.laske(2));
-//-IO.println(funktio.laske(3));
-//-IO.println(funktio.laske(4));
+    NumeroFunktio funktio = (luku) -> luku * 2;
+//-    IO.println(funktio.laske(1));
+//-    IO.println(funktio.laske(2));
+//-    IO.println(funktio.laske(3));
+//-    IO.println(funktio.laske(4));
 //-}
 ```
 
@@ -348,11 +348,11 @@ jättää pois.
 //-}
 //-
 //-void main() {
-NumeroFunktio funktio = luku -> luku * 2;
-//-IO.println(funktio.laske(1));
-//-IO.println(funktio.laske(2));
-//-IO.println(funktio.laske(3));
-//-IO.println(funktio.laske(4));
+    NumeroFunktio funktio = luku -> luku * 2;
+//-    IO.println(funktio.laske(1));
+//-    IO.println(funktio.laske(2));
+//-    IO.println(funktio.laske(3));
+//-    IO.println(funktio.laske(4));
 //-}
 ```
 
@@ -365,11 +365,11 @@ nimiä, sillä parametrien merkitys dokumentoidaan funktionaalisessa rajapinnass
 //-}
 //-
 //-void main() {
-NumeroFunktio kerroKahdella = x -> x * 2;
-//-IO.println(kerroKahdella.laske(1));
-//-IO.println(kerroKahdella.laske(2));
-//-IO.println(kerroKahdella.laske(3));
-//-IO.println(kerroKahdella.laske(4));
+    NumeroFunktio kerroKahdella = x -> x * 2;
+//-    IO.println(kerroKahdella.laske(1));
+//-    IO.println(kerroKahdella.laske(2));
+//-    IO.println(kerroKahdella.laske(3));
+//-    IO.println(kerroKahdella.laske(4));
 //-}
 ```
 
@@ -412,11 +412,11 @@ käyttämällä valmista `Function`-rajapintaa `NumeroFunktio`-rajapinnan sijaan
 
 ```java
 //-void main() {
-Function<Integer, Integer> kerroKahdella = x -> x * 2;
-Function<Integer, Integer> potenssiinKaksi = x -> x * x;
+    Function<Integer, Integer> kerroKahdella = x -> x * 2;
+    Function<Integer, Integer> potenssiinKaksi = x -> x * x;
 
-IO.println(kerroKahdella.apply(1));
-IO.println(potenssiinKaksi.apply(2));
+    IO.println(kerroKahdella.apply(1));
+    IO.println(potenssiinKaksi.apply(2));
 //-}
 ```
 
@@ -425,16 +425,16 @@ avulla funktioita voidaan ketjuttaa:
 
 ```java
 //-void main() {
-Function<Integer, Integer> kerroKahdella = x -> x * 2;
-Function<Integer, Integer> potenssiinKaksi = x -> x * x;
+    Function<Integer, Integer> kerroKahdella = x -> x * 2;
+    Function<Integer, Integer> potenssiinKaksi = x -> x * x;
 
-// Laskee: (x^2) * 2
-Function<Integer, Integer> potenssiinJaKerro = kerroKahdella.compose(potenssiinKaksi);
-// Laskee: (x * 2)^2
-Function<Integer, Integer> kerroJaPotenssiin = kerroKahdella.andThen(potenssiinKaksi);
+    // Laskee: (x^2) * 2
+    Function<Integer, Integer> potenssiinJaKerro = kerroKahdella.compose(potenssiinKaksi);
+    // Laskee: (x * 2)^2
+    Function<Integer, Integer> kerroJaPotenssiin = kerroKahdella.andThen(potenssiinKaksi);
 
-IO.println(potenssiinJaKerro.apply(2));
-IO.println(kerroJaPotenssiin.apply(2));
+    IO.println(potenssiinJaKerro.apply(2));
+    IO.println(kerroJaPotenssiin.apply(2));
 //-}
 ```
 
@@ -452,20 +452,20 @@ mitään (palautustyyppi on `void`). Esimerkiksi useat kokoelmat sisältävät
 
 ```java
 //-void main() {
-List<String> marjoja = List.of("mansikka", "mustikka", "puolukka");
+    List<String> marjoja = List.of("mansikka", "mustikka", "puolukka");
 
-// IO.println sopii Consumer<T>:hen, sillä 
-// se ottaa yhden parametrin eikä palauta mitään
-marjoja.forEach(IO::println);
+    // IO.println sopii Consumer<T>:hen, sillä 
+    // se ottaa yhden parametrin eikä palauta mitään
+    marjoja.forEach(IO::println);
 
-Map<String, Integer> arvosanat = new HashMap<>(
-            Map.of( "Denis",        1,
-                    "Antti-Jussi",  3,
-                    "Sami",         5,
-                    "Karri",        5)
-    );
-// BiConsumer ottaa kaksi parametria (avain ja arvo)
-arvosanat.forEach((nimi, arvosana) -> IO.println(nimi + " => " + arvosana));
+    Map<String, Integer> arvosanat = new HashMap<>(
+                Map.of( "Denis",        1,
+                        "Antti-Jussi",  3,
+                        "Sami",         5,
+                        "Karri",        5)
+        );
+    // BiConsumer ottaa kaksi parametria (avain ja arvo)
+    arvosanat.forEach((nimi, arvosana) -> IO.println(nimi + " => " + arvosana));
 //-}
 ```
 
@@ -504,12 +504,12 @@ tiiviisti lambdalausekkeena:
 
 ```java
 //-void main() {
-List<String> nimet = Arrays.asList("Ville", "Aino", "Matti");
+    List<String> nimet = Arrays.asList("Ville", "Aino", "Matti");
 
-// Järjestetään nimet pituuden mukaan (lyhyin ensin)
-nimet.sort((s1, s2) -> Integer.compare(s1.length(), s2.length()));
+    // Järjestetään nimet pituuden mukaan (lyhyin ensin)
+    nimet.sort((s1, s2) -> Integer.compare(s1.length(), s2.length()));
 
-IO.println(nimet); // [Aino, Ville, Matti]
+    IO.println(nimet); // [Aino, Ville, Matti]
 //-}
 ```
 
@@ -545,7 +545,7 @@ class Kerailykortti implements Comparable<Kerailykortti> {
 //-        }
 //-        return Integer.compare(this.tunnistenumero, other.tunnistenumero);
 //-    }
-//-    
+//-
 //-    public String getNimi() {
 //-        return nimi;
 //-    }
@@ -553,7 +553,7 @@ class Kerailykortti implements Comparable<Kerailykortti> {
 //-    public String getSarja() {
 //-        return sarja;
 //-    }
-//-    
+//-
 //-
 //-    @Override
 //-    public String toString() {
@@ -679,8 +679,8 @@ arvon luonnollisen järjestyksen mukaan. Esimerkiksi keräilykorttien
 //-    IO.println("Ennen järjestämistä:");
 //-    kortit.forEach(IO::println);
 //-
-Comparator<Kerailykortti> sarjanMukaan = 
-    Comparator.comparing(Kerailykortti::getSarja);
+    Comparator<Kerailykortti> sarjanMukaan = 
+        Comparator.comparing(Kerailykortti::getSarja);
 //-    Collections.sort(kortit, sarjanMukaan);
 //-
 //-    IO.println();
@@ -693,7 +693,7 @@ Comparator<Kerailykortti> sarjanMukaan =
 //-    private String nimi;
 //-    private String sarja;
 //-    private int tunnistenumero;
-//-    
+//-
 //-    public Kerailykortti(String nimi, String sarja, int tunnistenumero) {
 //-        this.nimi = nimi;
 //-        this.sarja = sarja;
@@ -779,9 +779,9 @@ jos jompikumpi verrattavista merkkijonoista on `null`:
 
 ```java,ignore
 //-void main() {
-String[] jono = {"Ohjelmointi 1", null,  "Ohjelmointi 2"};
-Arrays.sort(jono);
-IO.println(Arrays.toString(jono));
+    String[] jono = {"Ohjelmointi 1", null,  "Ohjelmointi 2"};
+    Arrays.sort(jono);
+    IO.println(Arrays.toString(jono));
 //-}
 ```
 
@@ -798,16 +798,16 @@ suuremmaksi kuin muut arvot (eli järjestyksessä viimeiseksi):
 
 ```java
 //-void main() {
-String[] jono = {"Ohjelmointi 1", null,  "Ohjelmointi 2"};
-Comparator<String> aakkosjarjestys = Comparator.naturalOrder();
+    String[] jono = {"Ohjelmointi 1", null,  "Ohjelmointi 2"};
+    Comparator<String> aakkosjarjestys = Comparator.naturalOrder();
 
-Comparator<String> nullitEnsimmaiseksi = Comparator.nullsFirst(aakkosjarjestys);
-Arrays.sort(jono, nullitEnsimmaiseksi);
-IO.println(Arrays.toString(jono));
+    Comparator<String> nullitEnsimmaiseksi = Comparator.nullsFirst(aakkosjarjestys);
+    Arrays.sort(jono, nullitEnsimmaiseksi);
+    IO.println(Arrays.toString(jono));
 
-Comparator<String> nullitViimeiseksi = Comparator.nullsLast(aakkosjarjestys);
-Arrays.sort(jono, nullitViimeiseksi);
-IO.println(Arrays.toString(jono));
+    Comparator<String> nullitViimeiseksi = Comparator.nullsLast(aakkosjarjestys);
+    Arrays.sort(jono, nullitViimeiseksi);
+    IO.println(Arrays.toString(jono));
 //-}
 ```
 
@@ -816,19 +816,19 @@ monipuolisia vertailijoita ilman ehtorakenteita:
 
 ```java
 //-void main() {
-List<String> nimet = Arrays.asList("Ville", "Aino", "Matti", null);
+    List<String> nimet = Arrays.asList("Ville", "Aino", "Matti", null);
 
-// Rakennetaan monimutkaisempi vertailija:
-// 1. Huomioi null-arvot (laita ne loppuun)
-// 2. Järjestä pituuden mukaan
-// 3. Jos pituus on sama, käytä aakkosjärjestystä (naturalOrder)
-Comparator<String> vertailija = Comparator.nullsLast(
-    Comparator.comparingInt(String::length)
-              .thenComparing(Comparator.naturalOrder())
-);
+    // Rakennetaan monimutkaisempi vertailija:
+    // 1. Huomioi null-arvot (laita ne loppuun)
+    // 2. Järjestä pituuden mukaan
+    // 3. Jos pituus on sama, käytä aakkosjärjestystä (naturalOrder)
+    Comparator<String> vertailija = Comparator.nullsLast(
+        Comparator.comparingInt(String::length)
+                  .thenComparing(Comparator.naturalOrder())
+    );
 
-nimet.sort(vertailija);
-IO.println(nimet);
+    nimet.sort(vertailija);
+    IO.println(nimet);
 //-}
 ```
 

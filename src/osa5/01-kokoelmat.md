@@ -72,11 +72,11 @@ sijoittaa `Collection`-tyyppiseen muuttujaan:
 
 ```java
 //-void main() {
-Collection<String> marjat = new ArrayList<>(
-  List.of("mansikka", "mustikka", "puolukka", "lakka")
-);
+  Collection<String> marjat = new ArrayList<>(
+    List.of("mansikka", "mustikka", "puolukka", "lakka")
+  );
 
-IO.println(marjat);
+  IO.println(marjat);
 //-}
 ```
 
@@ -91,15 +91,15 @@ palauttavat `true`, jos kokoelma muuttui.
 
 ```java
 //-void main() {
-Collection<String> marjat = new ArrayList<>(
-  List.of("mansikka", "mustikka", "puolukka", "lakka")
-);
+  Collection<String> marjat = new ArrayList<>(
+    List.of("mansikka", "mustikka", "puolukka", "lakka")
+  );
 
-marjat.add("kirsikka");
-IO.println(marjat);
+  marjat.add("kirsikka");
+  IO.println(marjat);
 
-marjat.remove("mansikka");
-IO.println(marjat);
+  marjat.remove("mansikka");
+  IO.println(marjat);
 //-}
 ```
 
@@ -117,12 +117,12 @@ Yksittäisen alkion poistamisen lisäksi koko kokoelman voi tyhjentää
 
 ```java
 //-void main() {
-Collection<String> marjat = new ArrayList<>(
-  List.of("mansikka", "mustikka", "puolukka", "lakka")
-);
+  Collection<String> marjat = new ArrayList<>(
+    List.of("mansikka", "mustikka", "puolukka", "lakka")
+  );
 
-marjat.clear();
-IO.println(marjat);
+  marjat.clear();
+  IO.println(marjat);
 //-}
 ```
 
@@ -134,14 +134,14 @@ omien olioiden kanssa `equals` tulee toteuttaa järkevästi &ndash; palaamme tä
 
 ```java
 //-void main() {
-Collection<String> marjat = new ArrayList<>(
-  List.of("mustikka", "puolukka", "lakka", "kirsikka")
-);
+  Collection<String> marjat = new ArrayList<>(
+    List.of("mustikka", "puolukka", "lakka", "kirsikka")
+  );
 
-IO.println("Löytyykö mustikka: " + marjat.contains("mustikka"));
+  IO.println("Löytyykö mustikka: " + marjat.contains("mustikka"));
 
-// Mansikka poistettiin yllä, eli ei löydy
-IO.println("Löytyykö mansikka: " + marjat.contains("mansikka"));
+  // Mansikka poistettiin yllä, eli ei löydy
+  IO.println("Löytyykö mansikka: " + marjat.contains("mansikka"));
 //-}
 ```
 
@@ -153,12 +153,12 @@ selvittää, kuinka monta alkiota kokoelmassa on ja onko kokoelma tyhjä.
 
 ```java
 //-void main() {
-Collection<String> marjat = new ArrayList<>(
-  List.of("mustikka", "puolukka", "lakka", "kirsikka")
-);
+  Collection<String> marjat = new ArrayList<>(
+    List.of("mustikka", "puolukka", "lakka", "kirsikka")
+  );
 
-IO.println("Marjoja on: " + marjat.size());
-IO.println("Onko marjakokoelma tyhjä: " + marjat.isEmpty());  
+  IO.println("Marjoja on: " + marjat.size());
+  IO.println("Onko marjakokoelma tyhjä: " + marjat.isEmpty());  
 //-}
 ```
 
@@ -169,13 +169,13 @@ käydä läpi `for each`-silmukalla.
 
 ```java
 //-void main() {
-Collection<String> marjat = new ArrayList<>(
-  List.of("mustikka", "puolukka", "lakka", "kirsikka")
-);
+    Collection<String> marjat = new ArrayList<>(
+      List.of("mustikka", "puolukka", "lakka", "kirsikka")
+    );
 
-for (String marja : marjat) {
-    IO.println("Marja: " + marja);
-}
+    for (String marja : marjat) {
+        IO.println("Marja: " + marja);
+    }
 //-}
 ```
 

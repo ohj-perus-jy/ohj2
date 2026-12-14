@@ -58,18 +58,18 @@ hajautustaulun vuoksi keskimäärin vakioajassa *O(1)*.
 
 ```java
 //-void main() {
-Set<String> nimet = new HashSet<>();
+    Set<String> nimet = new HashSet<>();
 
-// Alkioiden lisääminen.
-nimet.add("Matti");
-nimet.add("Maija");
+    // Alkioiden lisääminen.
+    nimet.add("Matti");
+    nimet.add("Maija");
 
-// Lisääminen palauttaa false, koska alkio on jo joukossa.
-IO.println(nimet.add("Matti"));
+    // Lisääminen palauttaa false, koska alkio on jo joukossa.
+    IO.println(nimet.add("Matti"));
 
-// Alkion poistaminen.
-IO.println(nimet.remove("Maija"));
-IO.println(nimet.remove("Maija")); // Palauttaa false, koska alkiota ei ole.
+    // Alkion poistaminen.
+    IO.println(nimet.remove("Maija"));
+    IO.println(nimet.remove("Maija")); // Palauttaa false, koska alkiota ei ole.
 //-}
 ```
 
@@ -84,13 +84,13 @@ operaatio.
 
 ```java
 //-void main() {
-Set<String> nimet = new HashSet<>();
-nimet.add("Matti");
-nimet.add("Maija");
+    Set<String> nimet = new HashSet<>();
+    nimet.add("Matti");
+    nimet.add("Maija");
 
-if (nimet.contains("Matti")) {
-    IO.println("Matti löytyi joukosta!");
-}
+    if (nimet.contains("Matti")) {
+        IO.println("Matti löytyi joukosta!");
+    }
 //-}
 ```
 
@@ -105,17 +105,17 @@ Kaikkien alkioiden läpikäynnin aikavaativuus on myös joukoilla *O(n)*
 
 ```java
 //-void main() {
-Set<String> nimet = new HashSet<>();
-nimet.add("Matti");
-nimet.add("Maija");
+    Set<String> nimet = new HashSet<>();
+    nimet.add("Matti");
+    nimet.add("Maija");
 
-for (String nimi : nimet) {
-    IO.println(nimi);
-}
+    for (String nimi : nimet) {
+        IO.println(nimi);
+    }
 
-IO.println();
-IO.println("Joukossa on " + nimet.size() + " alkiota.");
-IO.println("Onko tyhjä: " + nimet.isEmpty());
+    IO.println();
+    IO.println("Joukossa on " + nimet.size() + " alkiota.");
+    IO.println("Onko tyhjä: " + nimet.isEmpty());
 //-}
 ```
 
@@ -134,13 +134,13 @@ enemmän muistia linkitetyn listan ylläpitämisen vuoksi.
 
 ```java
 //-void main() {
-LinkedHashSet<String> linked = new LinkedHashSet<>();
-linked.add("Joni Virtanen");
-linked.add("Maija Meikäläinen");
-linked.add("Matti Korhonen");
+    LinkedHashSet<String> linked = new LinkedHashSet<>();
+    linked.add("Joni Virtanen");
+    linked.add("Maija Meikäläinen");
+    linked.add("Matti Korhonen");
 
-// LinkedHashSet säilyttää alkioiden lisäysjärjestyksen.
-IO.println(linked);
+    // LinkedHashSet säilyttää alkioiden lisäysjärjestyksen.
+    IO.println(linked);
 //-}
 ```
 
@@ -153,13 +153,13 @@ hakeminen ovat aikavaativuudeltaan keskimäärin *O(log n)*.
 
 ```java
 //-void main() {
-TreeSet<String> tree = new TreeSet<>();
-tree.add("Joni Virtanen");
-tree.add("Maija Meikäläinen");
-tree.add("Matti Korhonen");
+    TreeSet<String> tree = new TreeSet<>();
+    tree.add("Joni Virtanen");
+    tree.add("Maija Meikäläinen");
+    tree.add("Matti Korhonen");
 
-// TreeSet lajittelee alkiot automaattisesti luonnolliseen järjestykseen.
-IO.println(tree);
+    // TreeSet lajittelee alkiot automaattisesti luonnolliseen järjestykseen.
+    IO.println(tree);
 //-}
 ```
 
@@ -169,26 +169,26 @@ hakurakenteiden `SortedMap` ja `NavigableMap` -rajapintojen kanssa.
 
 ```java
 //-void main() {
-NavigableSet<Integer> tree = new TreeSet<>();
-tree.add(1);
-tree.add(2);
-tree.add(5);
-tree.add(4);
-tree.add(3);
+    NavigableSet<Integer> tree = new TreeSet<>();
+    tree.add(1);
+    tree.add(2);
+    tree.add(5);
+    tree.add(4);
+    tree.add(3);
 
-// Alkiot ovat suuruusjärjestyksessä.
-IO.println(tree);
+    // Alkiot ovat suuruusjärjestyksessä.
+    IO.println(tree);
 
-// Tulostetaan pienin ja suurin alkio.
-IO.println("Pienin alkio: " + tree.first()); // 1
-IO.println("Suurin alkio: " + tree.last());  // 5
+    // Tulostetaan pienin ja suurin alkio.
+    IO.println("Pienin alkio: " + tree.first()); // 1
+    IO.println("Suurin alkio: " + tree.last());  // 5
 
-// Tulostetaan annettua lukua lähin pienemi ja suurempi alkio.
-IO.println(tree.lower(3)); // 2
-IO.println(tree.higher(3)); // 4
+    // Tulostetaan annettua lukua lähin pienemi ja suurempi alkio.
+    IO.println(tree.lower(3)); // 2
+    IO.println(tree.higher(3)); // 4
 
-// Palauttaa koko tietorakenteen käänteisessä järjestyksessä.
-IO.println(tree.descendingSet()); 
+    // Palauttaa koko tietorakenteen käänteisessä järjestyksessä.
+    IO.println(tree.descendingSet()); 
 //-}
 ```
 
@@ -196,17 +196,17 @@ IO.println(tree.descendingSet());
 
 ```java
 //-void main() {
-NavigableSet<Integer> tree = new TreeSet<>();
-tree.add(1);
-tree.add(2);
-tree.add(5);
-tree.add(4);
-tree.add(3);
+    NavigableSet<Integer> tree = new TreeSet<>();
+    tree.add(1);
+    tree.add(2);
+    tree.add(5);
+    tree.add(4);
+    tree.add(3);
 
-// Muodostetaan uusi joukko alkioista, jotka ovat 3-5 välillä.
-// Parametrien true-arvot kertovat, että myös 3 ja 5 otetaan mukaan joukkoon.
-Set<Integer> alijoukko = tree.subSet(3, true, 5, true);
-IO.println(alijoukko);
+    // Muodostetaan uusi joukko alkioista, jotka ovat 3-5 välillä.
+    // Parametrien true-arvot kertovat, että myös 3 ja 5 otetaan mukaan joukkoon.
+    Set<Integer> alijoukko = tree.subSet(3, true, 5, true);
+    IO.println(alijoukko);
 //-}
 ```
 
@@ -249,25 +249,25 @@ metodit, joten käytämme niitä.
 
 ```java
 //-void main() {
-Deque<String> pino = new ArrayDeque<>();
+    Deque<String> pino = new ArrayDeque<>();
 
-// Lisää alkioita pinoon. Ei palauta mitään.
-pino.push("A");
-pino.push("B"); 
-pino.push("C");
+    // Lisää alkioita pinoon. Ei palauta mitään.
+    pino.push("A");
+    pino.push("B"); 
+    pino.push("C");
 
-// Huomaa, että viimeisimpänä lisätty alkio tulostuu ensimmäisenä.
-IO.println(pino);
+    // Huomaa, että viimeisimpänä lisätty alkio tulostuu ensimmäisenä.
+    IO.println(pino);
 
-// Palauttaa alkion "C", mutta ei poista sitä pinosta.
-// Palauttaa null, jos pinossa ei ole yhtään alkiota.
-IO.println(pino.peek());
+    // Palauttaa alkion "C", mutta ei poista sitä pinosta.
+    // Palauttaa null, jos pinossa ei ole yhtään alkiota.
+    IO.println(pino.peek());
 
-// Palauttaa alkion "C" ja poistaa sen pinosta.
-// Aiheuttaisi poikkeuksen, jos pinossa ei ole yhtään alkiota.
-IO.println(pino.pop());
+    // Palauttaa alkion "C" ja poistaa sen pinosta.
+    // Aiheuttaisi poikkeuksen, jos pinossa ei ole yhtään alkiota.
+    IO.println(pino.pop());
 
-IO.println(pino);
+    IO.println(pino);
 //-}
 ```
 
@@ -306,24 +306,24 @@ tarvitsemat metodit. Käytämme siis sitä toteuttamaan jonon.
 
 ```java
 //-void main() {
-Queue<String> jono = new ArrayDeque<>();
+    Queue<String> jono = new ArrayDeque<>();
 
-// Lisätään alkioita jonon loppuun. 
-// 'offer' palauttaa true, jos alkion lisääminen onnistuu ja false, jos ei.
-jono.offer("A");
-jono.offer("B");
+    // Lisätään alkioita jonon loppuun. 
+    // 'offer' palauttaa true, jos alkion lisääminen onnistuu ja false, jos ei.
+    jono.offer("A");
+    jono.offer("B");
 
-IO.println(jono); // [A, B]
+    IO.println(jono); // [A, B]
 
-// Katsotaan ensimmäistä alkiota poistamatta sitä jonosta.
-// 'peek' palauttaa null, jos jonossa ei ole alkioita.
-IO.println(jono.peek()); // "A"
+    // Katsotaan ensimmäistä alkiota poistamatta sitä jonosta.
+    // 'peek' palauttaa null, jos jonossa ei ole alkioita.
+    IO.println(jono.peek()); // "A"
 
-// Poistetaan alkioita jonon alusta. Palauttaa alkion.
-// 'poll' palauttaa null, jos jonossa ei ole alkioita.
-IO.println(jono.poll()); // "A"
-IO.println(jono.poll()); // "B"
-IO.println(jono.poll()); // null
+    // Poistetaan alkioita jonon alusta. Palauttaa alkion.
+    // 'poll' palauttaa null, jos jonossa ei ole alkioita.
+    IO.println(jono.poll()); // "A"
+    IO.println(jono.poll()); // "B"
+    IO.println(jono.poll()); // null
 //-}
 ```
 
@@ -359,16 +359,16 @@ epäonnistuessaan.
 
 ```java
 //-void main() {
-Deque<Integer> luvut = new ArrayDeque<>();
+    Deque<Integer> luvut = new ArrayDeque<>();
 
-// 'offerFirst' lisää alkion jonon alkuun, 'offerLast' lisää alkion jonon loppuun.
-// Molemmat palauttavat false, jos lisääminen epäonnistuu.
-luvut.offerFirst(2);
-IO.println(luvut); // [2]
-luvut.offerLast(3);
-IO.println(luvut); // [2, 3]
-luvut.offerFirst(1);
-IO.println(luvut); // [1, 2, 3]
+    // 'offerFirst' lisää alkion jonon alkuun, 'offerLast' lisää alkion jonon loppuun.
+    // Molemmat palauttavat false, jos lisääminen epäonnistuu.
+    luvut.offerFirst(2);
+    IO.println(luvut); // [2]
+    luvut.offerLast(3);
+    IO.println(luvut); // [2, 3]
+    luvut.offerFirst(1);
+    IO.println(luvut); // [1, 2, 3]
 //-}
 ```
 
@@ -382,23 +382,23 @@ käyttämällä `peekFirst` tai `peekLast` -metodeja.
 
 ```java
 //-void main() {
-Deque<Integer> luvut = new ArrayDeque<>();
-luvut.offerFirst(3);
-luvut.offerFirst(2);
-luvut.offerFirst(1);
+    Deque<Integer> luvut = new ArrayDeque<>();
+    luvut.offerFirst(3);
+    luvut.offerFirst(2);
+    luvut.offerFirst(1);
 
-IO.println(luvut); // Tulostaa [1, 2, 3]
+    IO.println(luvut); // Tulostaa [1, 2, 3]
 
-// Kurkistetaan ensin ensimmäistä ja viimeistä arvoa.
-IO.println(luvut.peekFirst()); // Tulostaa 1
-IO.println(luvut.peekLast()); // Tulostaa 3
+    // Kurkistetaan ensin ensimmäistä ja viimeistä arvoa.
+    IO.println(luvut.peekFirst()); // Tulostaa 1
+    IO.println(luvut.peekLast()); // Tulostaa 3
 
-// Poistetaan ensimmäinen ja viimeinen arvo. Poistaminen palauttaa alkion, 
-// jos poistaminen onnistuu. Muussa tapauksessa null.
-luvut.pollFirst();
-luvut.pollLast();
+    // Poistetaan ensimmäinen ja viimeinen arvo. Poistaminen palauttaa alkion, 
+    // jos poistaminen onnistuu. Muussa tapauksessa null.
+    luvut.pollFirst();
+    luvut.pollLast();
 
-IO.println(luvut); // Tulostaa [2]
+    IO.println(luvut); // Tulostaa [2]
 //-}
 ```
 
@@ -454,21 +454,21 @@ kuin tavallisella listalla.
 
 ```java
 //-void main() {
-Deque<Integer> luvut = new ArrayDeque<>();
-luvut.offerFirst(3);
-luvut.offerFirst(2);
-luvut.offerFirst(1);
+    Deque<Integer> luvut = new ArrayDeque<>();
+    luvut.offerFirst(3);
+    luvut.offerFirst(2);
+    luvut.offerFirst(1);
 
-// Tavallinen läpikäynti.
-for (Integer luku : luvut) {
-    IO.println(luku);
-}
+    // Tavallinen läpikäynti.
+    for (Integer luku : luvut) {
+        IO.println(luku);
+    }
 
-// Käänteinen läpikäynti.
-Iterator<Integer> it = luvut.descendingIterator();
-while (it.hasNext()) {
-    IO.println(it.next());
-}
+    // Käänteinen läpikäynti.
+    Iterator<Integer> it = luvut.descendingIterator();
+    while (it.hasNext()) {
+        IO.println(it.next());
+    }
 //-}
 ```
 
@@ -482,24 +482,24 @@ ensimmäistä alkiota.
 
 ```java
 //-void main() {
-PriorityQueue<Integer> luvut = new PriorityQueue<>();
-luvut.offer(2);
-luvut.offer(3);
-luvut.offer(1);
-luvut.offer(5);
-luvut.offer(4);
+    PriorityQueue<Integer> luvut = new PriorityQueue<>();
+    luvut.offer(2);
+    luvut.offer(3);
+    luvut.offer(1);
+    luvut.offer(5);
+    luvut.offer(4);
 
-// Huomaa, että tulostaessa tietorakenteen kaikki alkiot ne
-// eivät ole luonnollisessa järjestyksessä.
-IO.println(luvut);
+    // Huomaa, että tulostaessa tietorakenteen kaikki alkiot ne
+    // eivät ole luonnollisessa järjestyksessä.
+    IO.println(luvut);
 
-// Prioriteettijono antaa aina "tärkeimmän" eli pienimmän alkion, kun
-// piidämme siltä seuraavaa alkiota.
-IO.println(luvut.poll()); // 1
-IO.println(luvut.poll()); // 2
-IO.println(luvut.poll()); // 3
-IO.println(luvut.poll()); // 4
-IO.println(luvut.poll()); // 5
+    // Prioriteettijono antaa aina "tärkeimmän" eli pienimmän alkion, kun
+    // piidämme siltä seuraavaa alkiota.
+    IO.println(luvut.poll()); // 1
+    IO.println(luvut.poll()); // 2
+    IO.println(luvut.poll()); // 3
+    IO.println(luvut.poll()); // 4
+    IO.println(luvut.poll()); // 5
 //-}
 ```
 

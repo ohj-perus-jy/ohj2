@@ -188,14 +188,14 @@ Alla on esimerkki summan laskemisesta `for`-silmukassa.
 
 ```java
 //-void main () {
-int[] luvut = {1, 2, 3, 4};
-int summa = 0;
+    int[] luvut = {1, 2, 3, 4};
+    int summa = 0;
 
-// Käydään taulukko läpi indeksien 0, 1, 2, 3 avulla
-for (int i = 0; i < luvut.length; i++) {
-    summa += luvut[i];
-}
-IO.println("Summa on: " + summa);
+    // Käydään taulukko läpi indeksien 0, 1, 2, 3 avulla
+    for (int i = 0; i < luvut.length; i++) {
+        summa += luvut[i];
+    }
+    IO.println("Summa on: " + summa);
 //-}
 ```
 
@@ -291,16 +291,16 @@ Esimerkiksi alla olevassa silmukassa tulostetaan luvut 1, 2, 3, 4, 6, 7.
 Luku 5 jätetään välistä ja luvun 8 kohdalla silmukka lopetetaan.
 
 ```java
-//- void main() {
-for (int i = 1; i <= 10; i++) {
-    if (i == 5) {
-        continue; // Siirrytään seuraavaan kierrokseen
+//-void main() {
+    for (int i = 1; i <= 10; i++) {
+        if (i == 5) {
+            continue; // Siirrytään seuraavaan kierrokseen
+        }
+        if (i == 8) {
+            break; // Lopetetaan silmukan suoritus
+        }
+        IO.println(i);
     }
-    if (i == 8) {
-        break; // Lopetetaan silmukan suoritus
-    }
-    IO.println(i);
-}
 //-}
 ```
 
@@ -370,19 +370,19 @@ Yleinen käyttötapaus sisäkkäisille silmukoille on [moniulotteisten taulukoid
 
 ```java
 //-void main() {
-int[][] taulu2D = {
-    {1, 2, 3},
-    {4, 5, 6},
-    {7, 8, 9}
-};
+    int[][] taulu2D = {
+        {1, 2, 3},
+        {4, 5, 6},
+        {7, 8, 9}
+    };
 
-for (int riviNro = 0; riviNro < taulu2D.length; riviNro++) {
-    IO.println("Rivi " + riviNro + ":");
-    for (int sarakeNro = 0; sarakeNro < taulu2D[riviNro].length; sarakeNro++) {
-        int alkio = taulu2D[riviNro][sarakeNro];
-        IO.println("  Sarake " + sarakeNro + ": " + alkio);
+    for (int riviNro = 0; riviNro < taulu2D.length; riviNro++) {
+        IO.println("Rivi " + riviNro + ":");
+        for (int sarakeNro = 0; sarakeNro < taulu2D[riviNro].length; sarakeNro++) {
+            int alkio = taulu2D[riviNro][sarakeNro];
+            IO.println("  Sarake " + sarakeNro + ": " + alkio);
+        }
     }
-}
 //-}
 ```
 
