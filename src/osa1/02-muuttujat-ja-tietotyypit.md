@@ -86,8 +86,7 @@ muuttujan arvoa.
 
 Javan tietotyypit voidaan jakaa kahteen pääryhmään: alkeistietotyyppeihin (engl.
 *primitive data types*) ja viitetietotyyppeihin (engl. *reference data types*).
-Kaikki tieto tallennetaan tietokoneen muistiin binäärilukuina (nollien ja
-ykkösten sarjana), ja tietotyypit eroavat toisistaan siinä, kuinka paljon
+Tietotyypit eroavat toisistaan siinä, kuinka paljon
 muistia ne varaavat, millaista dataa ne esittävät ja millä säännöillä dataa voi
 käsitellä. Alkeistietotyypit sisältävät yksinkertaisia arvoja, kuten
 kokonaislukuja ja totuusarvoja, kun taas viitetietotyypit sisältävät
