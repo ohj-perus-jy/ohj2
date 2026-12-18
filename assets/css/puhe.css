@@ -1,0 +1,171 @@
+/* Koko sivun ääneenluku: soitinpalkki ruudun alareunassa ja luettavan lohkon
+ * korostus. Toiminta: assets/js/puhe.js, kaiutin yläpalkissa
+ * (overrides/partials/header.html). */
+
+/* Palkki keskellä alareunaa, sisällön levyinen enintään. Teeman värit, jotta
+ * vaalea ja tumma teema toimivat. */
+.jyu-puhe-bar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 4;
+  display: flex;
+  gap: 0.2rem;
+  align-items: center;
+  max-width: 34rem;
+  padding: 0.3rem 0.5rem;
+  margin: 0 auto 0.6rem;
+  font-size: 0.7rem;
+  color: var(--md-default-fg-color);
+  background-color: var(--md-default-bg-color);
+  border: 0.05rem solid var(--jyu-rule);
+  border-radius: 0.4rem;
+  box-shadow: var(--md-shadow-z2);
+}
+
+.jyu-puhe-bar[hidden] {
+  display: none;
+}
+
+/* Puhelimessa reunasta reunaan, jottei palkki peitä tekstiä turhaan kapeana. */
+@media screen and (max-width: 44.984375em) {
+  .jyu-puhe-bar {
+    margin: 0;
+    border-width: 0.05rem 0 0;
+    border-radius: 0;
+  }
+}
+
+.jyu-puhe-bar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+}
+
+.jyu-puhe-bar button:hover,
+.jyu-puhe-bar button:focus-visible {
+  color: var(--md-accent-fg-color);
+  background-color: var(--md-accent-fg-color--transparent);
+}
+
+.jyu-puhe-bar svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+/* Toisto/tauko erottuu muista: musteella täytetty nappi, jonka kuvakkeen
+ * väri on paletin --jyu-ink-fg (tummassa lähes musta, koska valkoinen ei
+ * erotu vaaleasta musteesta: 2,1:1). */
+.jyu-puhe-bar .jyu-puhe-play {
+  color: var(--jyu-ink-fg);
+  background-color: var(--md-primary-fg-color);
+}
+
+.jyu-puhe-bar .jyu-puhe-play:hover,
+.jyu-puhe-bar .jyu-puhe-play:focus-visible {
+  color: var(--jyu-ink-fg);
+  background-color: var(--md-accent-fg-color);
+}
+
+/* Nopeus tekstinä ("1,25×"); kiinteä leveys, jottei palkki hypi. */
+.jyu-puhe-bar .jyu-puhe-speed {
+  width: 3rem;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  border-radius: 1.1rem;
+}
+
+.jyu-puhe-count,
+.jyu-puhe-status {
+  padding: 0 0.4rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--md-default-fg-color--light);
+  white-space: nowrap;
+}
+
+/* Rasti oikeaan reunaan. */
+.jyu-puhe-bar .jyu-puhe-close {
+  margin-left: auto;
+}
+
+/* Palkki ei peitä sivun loppua eikä kohdistettua elementtiä: selain
+ * vierittää kohdistetun näkyviin vieritysreunuksen sisäpuolelle. */
+body.jyu-puhe-auki {
+  padding-bottom: 4rem;
+}
+
+html:has(body.jyu-puhe-auki) {
+  scroll-padding-bottom: 4rem;
+}
+
+/* Kapealla näytöllä sisällysluettelon nappi on teemassa samassa alakulmassa
+ * (bottom: 1.6rem): nostetaan palkin yläpuolelle, ettei palkki peitä sitä. */
+@media screen and (max-width: 59.9844em) {
+  body.jyu-puhe-auki .md-sidebar--secondary {
+    bottom: 4rem;
+  }
+}
+
+/* Luettava lohko: teeman korostusväri (==merkintä==), joka seuraa teemaa, ja
+ * vasemmassa reunassa musteen värinen viiva. Pelkkä sävy erottuu sivusta
+ * heikosti (vaaleassa 1,06:1), joten viiva kertoo kohdan niillekin, jotka
+ * eivät sävyä erota. Viiva on varjo, joten asettelu ei muutu; se on
+ * luettelossa ensimmäisenä eli päällimmäisenä, koska läpikuultavan kehyksen
+ * alta se näkyisi kehyksen levyisenä joka sivulla. Hiiri lohkon päällä
+ * kertoo, että klikkaus lukee siitä. */
+.jyu-puhe-nyt {
+  background-color: var(--md-typeset-mark-color);
+  border-radius: 0.1rem;
+  box-shadow:
+    -0.15rem 0 0 0 var(--md-typeset-a-color),
+    0 0 0 0.2rem var(--md-typeset-mark-color);
+}
+
+/* Rivikoodin tausta on tekstivärin läpikuultava peitto (code.css), joten
+ * korostuksen päällä se vaalenisi tummassa teemassa niin, että koodin
+ * kontrasti putoaa alle 4,5:1:n. Luettavassa lohkossa sama peitto lasketaan
+ * sivun taustasta, jolloin koodi näyttää samalta kuin muualla. Koodi voi olla
+ * lohkon suora lapsi tai syvemmällä (linkissä, korostuksessa). */
+.md-typeset :is(.jyu-puhe-nyt, .jyu-puhe-nyt *):not(pre) > code {
+  background-color: color-mix(in srgb, var(--md-default-fg-color) 10%, var(--md-default-bg-color));
+}
+
+[data-md-color-scheme="slate"] .md-typeset :is(.jyu-puhe-nyt, .jyu-puhe-nyt *):not(pre) > code {
+  background-color: color-mix(in srgb, var(--md-default-fg-color) 20%, var(--md-default-bg-color));
+}
+
+/* Kaaviolla ja koodilla on omat värinsä, joita täyttö ei saa sävyttää
+ * (kaavion harmaa teksti putoaisi tummassa alle 4,5:1:n): niille vain kehys
+ * ja viiva. */
+.jyu-puhe-nyt:is(.jyu-mermaid, .highlight, .tabbed-set) {
+  background-color: transparent;
+}
+
+/* Pakotetut värit (Windowsin suuri kontrasti) poistavat taustat ja varjot. */
+@media (forced-colors: active) {
+  .jyu-puhe-nyt {
+    outline: 0.1rem solid Highlight;
+    outline-offset: 0.2rem;
+  }
+}
+
+body.jyu-puhe-auki .md-typeset :is(p, li, dt, dd, h1, h2, h3, h4, h5, h6, table,
+    .admonition-title, .jyu-puhe-irto):hover {
+  cursor: pointer;
+}
+
+@media print {
+  .jyu-puhe-bar,
+  .md-header__button.jyu-puhe-button {
+    display: none;
+  }
+}
